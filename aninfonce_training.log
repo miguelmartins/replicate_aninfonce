@@ -1,0 +1,3745 @@
+Namespace(additive_loss_parameter=0.0, augmentation_strength=0.5, backbone='resnet18', batchsize=2048, batchsize_eval=256, cat_neg_pos=1, ckpt_dir='./Nov28_verifying_results/correct_gamma_factor/gamma_lr_1_gamma_init_2._train_gamma_1_0.03_norm_1_wd_gamma_1e-6_wd_proj_1e-6/', dataset_length=70000, dec_loss=0.0, disable_lr_scheduling=False, divide_by_factor=-1.0, dropout=0, epochs=1001, eps_loss=0.0, eval_from='', eval_num_epochs=100, fewer_neg_samples=False, final_lr=0, gamma=2.0, gamma_lr_factor=1.0, lr=0.03, lr_eval=30, momentum=0.9, name='cifar10_tests', no_linear_eval=False, non_linear_eval_readout=-1, normalize=1, num_conditionals=5, optimizer='SGD', p_transform=0.5, projector_dim=512, readout_transform=None, resume='a', root_conditionals='', root_marginals='', save_spectrum_file='logs/embeddings', train_gamma=1.0, train_readout_with_projector=False, train_w_supcon_loss=False, transform=<class 'str'>, use_NT_XentLoss_loss=False, use_adam=False, use_bn_in_mlp=-1, use_bn_in_projector=False, use_extendedsphere_loss=False, use_linear_encoder=-1, use_nns_as_positives=-1, use_quadr_act=-1, use_ssl_simclr_loss=False, use_tri_CL=False, warmup_lr=0, wd_gamma=1e-06, weight_decay=0.0005, weight_decay_proj=1e-06)
+Files already downloaded and verified
+use regular projector
+hidden_dim_factor 1
+SimCLRModel(
+  (backbone): ResNet(
+    (conv1): Conv2d(3, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+    (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (relu): ReLU(inplace=True)
+    (layer1): Sequential(
+      (0): BasicBlock(
+        (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+        (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+      (1): BasicBlock(
+        (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+        (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+    )
+    (layer2): Sequential(
+      (0): BasicBlock(
+        (conv1): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+        (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (downsample): Sequential(
+          (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(2, 2), bias=False)
+          (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (1): BasicBlock(
+        (conv1): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+        (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+    )
+    (layer3): Sequential(
+      (0): BasicBlock(
+        (conv1): Conv2d(128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+        (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (downsample): Sequential(
+          (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(2, 2), bias=False)
+          (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (1): BasicBlock(
+        (conv1): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+        (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+    )
+    (layer4): Sequential(
+      (0): BasicBlock(
+        (conv1): Conv2d(256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+        (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (downsample): Sequential(
+          (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+          (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (1): BasicBlock(
+        (conv1): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+        (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+    )
+    (avgpool): AdaptiveAvgPool2d(output_size=(1, 1))
+    (fc): Identity()
+  )
+  (projector): projection_MLP(
+    (layer1): Sequential(
+      (0): Linear(in_features=512, out_features=512, bias=True)
+    )
+    (layer2): Sequential(
+      (0): ReLU(inplace=True)
+      (1): Linear(in_features=512, out_features=512, bias=True)
+    )
+  )
+  (encoder): Sequential(
+    (0): ResNet(
+      (conv1): Conv2d(3, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (relu): ReLU(inplace=True)
+      (layer1): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer2): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer3): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (layer4): Sequential(
+        (0): BasicBlock(
+          (conv1): Conv2d(256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (downsample): Sequential(
+            (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+            (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          )
+        )
+        (1): BasicBlock(
+          (conv1): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+          (relu): ReLU(inplace=True)
+          (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (avgpool): AdaptiveAvgPool2d(output_size=(1, 1))
+      (fc): Identity()
+    )
+    (1): projection_MLP(
+      (layer1): Sequential(
+        (0): Linear(in_features=512, out_features=512, bias=True)
+      )
+      (layer2): Sequential(
+        (0): ReLU(inplace=True)
+        (1): Linear(in_features=512, out_features=512, bias=True)
+      )
+    )
+  )
+)
+gamma at init:  tensor([ 0.0511, -0.0778,  0.1347, -0.0030, -0.3378,  0.0819, -0.1011,  0.0373,
+        -0.0294,  0.0326,  0.0577, -0.1460,  0.0234, -0.0881,  0.0099, -0.0049,
+        -0.0606, -0.0217,  0.0753, -0.0955, -0.0779, -0.1091, -0.1217,  0.0163,
+         0.1105, -0.0119, -0.0250, -0.0933, -0.1260, -0.0410, -0.0563,  0.1241,
+         0.0145, -0.0406, -0.1738,  0.0832,  0.1710, -0.0044,  0.2177, -0.1293,
+        -0.0243,  0.0034,  0.0850, -0.1045,  0.0259, -0.0274,  0.0912,  0.0393,
+        -0.0524, -0.1438,  0.0822,  0.0494,  0.0875, -0.0731, -0.0180,  0.1371,
+        -0.0767, -0.0723, -0.0727, -0.0595,  0.1104,  0.0043,  0.1451, -0.0041,
+        -0.2116,  0.0983,  0.0920, -0.1731, -0.0449, -0.0265,  0.0123,  0.2060,
+        -0.1276,  0.1123, -0.0359, -0.1004,  0.0885, -0.0835,  0.0711,  0.0569,
+        -0.0062, -0.0765, -0.0033, -0.0415,  0.0013, -0.1428,  0.0340, -0.0579,
+        -0.0133, -0.1095,  0.1409, -0.0792, -0.0348, -0.0191, -0.0238, -0.0748,
+         0.0059,  0.1535, -0.1895, -0.0200,  0.1077, -0.0077,  0.0424,  0.0595,
+        -0.1651, -0.0944,  0.0289,  0.0709,  0.0588, -0.1543,  0.0021,  0.1712,
+        -0.0955,  0.0667, -0.0189, -0.0015,  0.1197, -0.0238,  0.0523, -0.0918,
+         0.2676,  0.0765,  0.0606,  0.0250,  0.0025,  0.0844,  0.2237,  0.0946,
+         0.0983, -0.1472,  0.1301,  0.0716,  0.1510,  0.0417,  0.0374,  0.0423,
+         0.0729, -0.0015, -0.1434,  0.1023,  0.0583,  0.1030, -0.0256,  0.0525,
+         0.0381, -0.1127, -0.1858, -0.1055, -0.0258,  0.1482, -0.0510, -0.0110,
+         0.0116, -0.0656, -0.0555,  0.1379,  0.0405,  0.0057,  0.0619, -0.0488,
+         0.1083,  0.0598, -0.0977,  0.1062, -0.1226, -0.0575,  0.0386,  0.0936,
+         0.1097,  0.0462, -0.0281, -0.0919, -0.0102,  0.0130,  0.0339, -0.0188,
+         0.0606, -0.0386,  0.0066,  0.0112, -0.0502,  0.0535,  0.0487, -0.0181,
+         0.2051,  0.0130,  0.0644, -0.1070,  0.1695, -0.0213,  0.1232,  0.0840,
+         0.0004,  0.0855,  0.0029,  0.0475, -0.0053,  0.1591,  0.1262, -0.0463,
+        -0.2093, -0.0446, -0.0502,  0.0588,  0.2105,  0.1028, -0.0796,  0.1244,
+         0.0072, -0.0573, -0.0875, -0.0665, -0.2168,  0.0534, -0.2293,  0.0611,
+         0.0745,  0.0044,  0.1097,  0.0758, -0.1310, -0.0253, -0.0929,  0.0571,
+         0.0504,  0.1173, -0.0841,  0.1200,  0.0089,  0.0650, -0.1822,  0.0459,
+         0.0857,  0.1300,  0.1271, -0.0100,  0.0867, -0.2341,  0.1173,  0.1216,
+         0.0636,  0.0906,  0.0004,  0.0524,  0.0334, -0.1413,  0.0427,  0.0588,
+         0.0819, -0.0853, -0.2730, -0.0506, -0.0084,  0.0200, -0.2475, -0.1048,
+        -0.0166, -0.0650, -0.0552, -0.1114,  0.0020,  0.0262, -0.1251, -0.1414,
+        -0.1037, -0.1954,  0.1295, -0.0404,  0.0503,  0.1127,  0.0642, -0.0502,
+         0.0075, -0.1284,  0.0195, -0.0483, -0.0989,  0.0172,  0.0140, -0.0170,
+        -0.0281,  0.0444,  0.0687, -0.0631, -0.0774,  0.0007,  0.0929, -0.1906,
+        -0.0093,  0.1252,  0.2545,  0.0007, -0.0369,  0.1175,  0.0333,  0.0448,
+         0.0807,  0.0144, -0.0062,  0.1677, -0.0791, -0.0955, -0.0251,  0.0306,
+        -0.0955, -0.0594,  0.0297,  0.0144, -0.1660,  0.2035, -0.0982, -0.0879,
+        -0.1258,  0.0397, -0.1293, -0.0049,  0.0533, -0.1617,  0.0120,  0.2057,
+         0.0019, -0.1221,  0.0497, -0.0916,  0.1262,  0.0944,  0.0034,  0.0690,
+         0.0033, -0.0032,  0.0268,  0.1565, -0.0154, -0.0598,  0.0257,  0.0223,
+         0.0457, -0.0626,  0.1209,  0.0951,  0.1682, -0.0896, -0.0956, -0.0060,
+         0.1591,  0.0947, -0.0024, -0.0031,  0.0495, -0.0607,  0.0194, -0.0410,
+        -0.0966,  0.0655, -0.0215,  0.1151,  0.0628, -0.0938, -0.0783,  0.0175,
+         0.0012,  0.0983, -0.1410,  0.0701, -0.0486, -0.0515, -0.1155, -0.0489,
+        -0.0524, -0.1722, -0.3175,  0.0914, -0.0205,  0.1138,  0.0510, -0.0501,
+         0.0306,  0.1359, -0.1076,  0.0313,  0.1270,  0.0439, -0.0552, -0.0590,
+         0.0010, -0.0127,  0.2223, -0.0287, -0.0653, -0.0679,  0.1528,  0.0482,
+        -0.0759,  0.0473, -0.0377,  0.0086,  0.1986,  0.0390,  0.0378, -0.1031,
+         0.0734,  0.0088,  0.0507, -0.0088, -0.0501,  0.0967,  0.0368, -0.0551,
+         0.1536, -0.1295,  0.1086,  0.0390, -0.0588,  0.2093,  0.0919, -0.0350,
+         0.1065,  0.1768,  0.1240, -0.1407,  0.0406, -0.1711,  0.0358,  0.1540,
+        -0.0347, -0.0147, -0.0559, -0.1892,  0.0272, -0.1234, -0.0809,  0.0916,
+        -0.1361,  0.1161, -0.1867,  0.0472, -0.1840, -0.0495, -0.1274,  0.0084,
+        -0.1337,  0.0550,  0.1705, -0.0765,  0.0470, -0.0223, -0.1248,  0.1857,
+         0.1547,  0.0831, -0.0670, -0.0673,  0.0238, -0.2926, -0.0616, -0.0120,
+         0.1021, -0.0364, -0.0956,  0.0331,  0.0741,  0.0513, -0.0451, -0.2334,
+         0.1200, -0.0461,  0.0529, -0.0119, -0.0848, -0.0499, -0.1479,  0.1264,
+         0.1214, -0.0527,  0.0760, -0.1586, -0.0077, -0.0768,  0.0915,  0.0844,
+         0.0923, -0.0918, -0.1028, -0.0979, -0.0126,  0.1842, -0.0739, -0.0051,
+        -0.0830,  0.0470,  0.1530,  0.0855, -0.0208,  0.1238, -0.1481, -0.1428,
+        -0.2716, -0.1359, -0.0350,  0.1846, -0.0203,  0.0402, -0.2137,  0.0348,
+        -0.0455,  0.1264,  0.0519, -0.1931,  0.0663, -0.0390,  0.0108, -0.0392],
+       device='cuda:0', requires_grad=True)
+use SGD-M
+using learning rate:  0.24
+param group len 60
+param group len 4
+param group len 1
+self.gamma_lr_factor 1.0
+use lr scheduling
+use simclrloss_w_gamma
+activation:  <built-in function softplus>
+<__main__.SimCLRLoss_w_Gamma object at 0x7f65961858d0>
+0
+print_once 0 0.0
+print_once 1 0.0
+print_once 2 0.0
+loss:  8.3046875
+print_once 0 0.0010041841004184101
+print_once 1 0.0010041841004184101
+print_once 2 0.0010041841004184101
+print_once 0 0.0020083682008368202
+print_once 1 0.0020083682008368202
+print_once 2 0.0020083682008368202
+print_once 0 0.0030125523012552303
+print_once 1 0.0030125523012552303
+print_once 2 0.0030125523012552303
+print_once 0 0.0040167364016736404
+print_once 1 0.0040167364016736404
+print_once 2 0.0040167364016736404
+print_once 0 0.00502092050209205
+print_once 1 0.00502092050209205
+print_once 2 0.00502092050209205
+print_once 0 0.006025104602510461
+print_once 1 0.006025104602510461
+print_once 2 0.006025104602510461
+print_once 0 0.007029288702928871
+print_once 1 0.007029288702928871
+print_once 2 0.007029288702928871
+print_once 0 0.008033472803347281
+print_once 1 0.008033472803347281
+print_once 2 0.008033472803347281
+print_once 0 0.00903765690376569
+print_once 1 0.00903765690376569
+print_once 2 0.00903765690376569
+time for one epoch:  47.29962372779846
+Model saved to ./Nov28_verifying_results/correct_gamma_factor/gamma_lr_1_gamma_init_2._train_gamma_1_0.03_norm_1_wd_gamma_1e-6_wd_proj_1e-6/cifar10_tests_0.pth
+1
+loss:  8.2265625
+time for one epoch:  41.69869065284729
+2
+loss:  8.0
+time for one epoch:  45.04210805892944
+3
+loss:  7.9296875
+time for one epoch:  43.78125
+4
+loss:  7.90625
+time for one epoch:  42.96078586578369
+5
+loss:  7.8359375
+time for one epoch:  42.945343017578125
+6
+loss:  7.6015625
+time for one epoch:  40.19144248962402
+7
+loss:  7.2734375
+time for one epoch:  40.03329014778137
+8
+loss:  7.1015625
+time for one epoch:  36.46839213371277
+9
+loss:  6.70703125
+time for one epoch:  38.329489946365356
+10
+loss:  6.82421875
+time for one epoch:  35.341821908950806
+11
+loss:  6.47265625
+time for one epoch:  35.973397970199585
+12
+loss:  6.2265625
+time for one epoch:  42.595794439315796
+13
+loss:  6.07421875
+time for one epoch:  44.39987516403198
+14
+loss:  5.91796875
+time for one epoch:  44.30058407783508
+15
+loss:  5.8359375
+time for one epoch:  43.27998232841492
+16
+loss:  5.72265625
+time for one epoch:  42.950061559677124
+17
+loss:  5.55078125
+time for one epoch:  45.44991421699524
+18
+loss:  5.46875
+time for one epoch:  44.692227840423584
+19
+loss:  5.4296875
+time for one epoch:  44.10628890991211
+20
+loss:  5.26171875
+time for one epoch:  45.74852776527405
+21
+loss:  5.2109375
+time for one epoch:  39.033419609069824
+22
+loss:  5.0703125
+time for one epoch:  40.982982873916626
+23
+loss:  5.00390625
+time for one epoch:  41.021183490753174
+24
+loss:  4.9375
+time for one epoch:  41.528751850128174
+25
+loss:  4.8203125
+time for one epoch:  42.40309190750122
+26
+loss:  4.671875
+time for one epoch:  45.00668740272522
+27
+loss:  4.625
+time for one epoch:  44.05786323547363
+28
+loss:  4.5625
+time for one epoch:  42.92652702331543
+29
+loss:  4.63671875
+time for one epoch:  44.569886445999146
+30
+loss:  4.48046875
+time for one epoch:  44.05164170265198
+31
+loss:  4.3984375
+time for one epoch:  42.55177688598633
+32
+loss:  4.375
+time for one epoch:  42.696844816207886
+33
+loss:  4.3515625
+time for one epoch:  42.730589389801025
+34
+loss:  4.27734375
+time for one epoch:  44.924105167388916
+35
+loss:  4.2578125
+time for one epoch:  42.93571400642395
+36
+loss:  4.21484375
+time for one epoch:  44.933457374572754
+37
+loss:  4.13671875
+time for one epoch:  42.95787978172302
+38
+loss:  4.23046875
+time for one epoch:  43.774282693862915
+39
+loss:  3.986328125
+time for one epoch:  40.518909215927124
+40
+loss:  4.05859375
+time for one epoch:  39.031578540802
+41
+loss:  3.8828125
+time for one epoch:  40.880672454833984
+42
+loss:  3.84765625
+time for one epoch:  38.64958667755127
+43
+loss:  3.71484375
+time for one epoch:  36.38961219787598
+44
+loss:  3.65234375
+time for one epoch:  38.40479564666748
+45
+loss:  3.673828125
+time for one epoch:  36.43960666656494
+46
+loss:  3.505859375
+time for one epoch:  37.32879066467285
+47
+loss:  3.51953125
+time for one epoch:  42.47845101356506
+48
+loss:  3.44921875
+time for one epoch:  42.34497141838074
+49
+loss:  3.4609375
+time for one epoch:  42.3862419128418
+50
+loss:  3.3984375
+time for one epoch:  44.26738381385803
+51
+loss:  3.416015625
+time for one epoch:  43.874149560928345
+52
+loss:  3.275390625
+time for one epoch:  45.05078673362732
+53
+loss:  3.16796875
+time for one epoch:  44.894827365875244
+54
+loss:  3.28515625
+time for one epoch:  45.11972117424011
+55
+loss:  3.169921875
+time for one epoch:  46.935842514038086
+56
+loss:  3.150390625
+time for one epoch:  46.407854080200195
+57
+loss:  3.169921875
+time for one epoch:  44.72531223297119
+58
+loss:  3.17578125
+time for one epoch:  45.68382000923157
+59
+loss:  3.0078125
+time for one epoch:  44.67470955848694
+60
+loss:  3.068359375
+time for one epoch:  43.7803168296814
+61
+loss:  3.130859375
+time for one epoch:  39.43361830711365
+62
+loss:  3.01171875
+time for one epoch:  42.22259306907654
+63
+loss:  3.064453125
+time for one epoch:  41.87726306915283
+64
+loss:  3.083984375
+time for one epoch:  39.45798063278198
+65
+loss:  2.955078125
+time for one epoch:  40.57526445388794
+66
+loss:  2.896484375
+time for one epoch:  41.533255100250244
+67
+loss:  2.86328125
+time for one epoch:  40.35843539237976
+68
+loss:  2.89453125
+time for one epoch:  40.71410512924194
+69
+loss:  2.875
+time for one epoch:  40.26822018623352
+70
+loss:  2.736328125
+time for one epoch:  40.786372423172
+71
+loss:  2.89453125
+time for one epoch:  40.11328101158142
+72
+loss:  2.740234375
+time for one epoch:  41.258074045181274
+73
+loss:  2.671875
+time for one epoch:  40.4579975605011
+74
+loss:  2.58984375
+time for one epoch:  41.50896215438843
+75
+loss:  2.73046875
+time for one epoch:  39.99198627471924
+76
+loss:  2.578125
+time for one epoch:  40.85318684577942
+77
+loss:  2.546875
+time for one epoch:  39.91404414176941
+78
+loss:  2.568359375
+time for one epoch:  41.47114181518555
+79
+loss:  2.625
+time for one epoch:  40.51673889160156
+80
+loss:  2.556640625
+time for one epoch:  39.66021180152893
+81
+loss:  2.376953125
+time for one epoch:  41.88296580314636
+82
+loss:  2.474609375
+time for one epoch:  40.169513463974
+83
+loss:  2.37109375
+time for one epoch:  40.41316080093384
+84
+loss:  2.376953125
+time for one epoch:  40.07222056388855
+85
+loss:  2.37890625
+time for one epoch:  39.83475637435913
+86
+loss:  2.24609375
+time for one epoch:  40.234962940216064
+87
+loss:  2.234375
+time for one epoch:  40.79812479019165
+88
+loss:  2.25390625
+time for one epoch:  41.27629804611206
+89
+loss:  2.2578125
+time for one epoch:  40.72180652618408
+90
+loss:  2.341796875
+time for one epoch:  39.837106704711914
+91
+loss:  2.20703125
+time for one epoch:  41.62215709686279
+92
+loss:  2.142578125
+time for one epoch:  41.36302947998047
+93
+loss:  2.19140625
+time for one epoch:  39.960638761520386
+94
+loss:  2.13671875
+time for one epoch:  40.78017473220825
+95
+loss:  2.119140625
+time for one epoch:  39.93320322036743
+96
+loss:  2.095703125
+time for one epoch:  40.7407283782959
+97
+loss:  2.154296875
+time for one epoch:  41.36466383934021
+98
+loss:  2.044921875
+time for one epoch:  40.17789101600647
+99
+loss:  2.166015625
+time for one epoch:  40.54978370666504
+100
+loss:  2.19921875
+time for one epoch:  41.1183340549469
+101
+loss:  2.060546875
+time for one epoch:  40.63712167739868
+102
+loss:  2.009765625
+time for one epoch:  40.69829225540161
+103
+loss:  2.05078125
+time for one epoch:  40.3112518787384
+104
+loss:  2.123046875
+time for one epoch:  40.94333219528198
+105
+loss:  2.068359375
+time for one epoch:  40.29748892784119
+106
+loss:  2.033203125
+time for one epoch:  40.89110469818115
+107
+loss:  2.17578125
+time for one epoch:  41.214733362197876
+108
+loss:  1.99609375
+time for one epoch:  40.76962089538574
+109
+loss:  1.9931640625
+time for one epoch:  39.77367663383484
+110
+loss:  1.98046875
+time for one epoch:  41.196481466293335
+111
+loss:  2.0546875
+time for one epoch:  39.90490984916687
+112
+loss:  1.94140625
+time for one epoch:  41.51412510871887
+113
+loss:  2.037109375
+time for one epoch:  40.06848335266113
+114
+loss:  1.966796875
+time for one epoch:  41.538015604019165
+115
+loss:  2.091796875
+time for one epoch:  40.06257152557373
+116
+loss:  2.10546875
+time for one epoch:  41.28450083732605
+117
+loss:  1.966796875
+time for one epoch:  40.98260450363159
+118
+loss:  1.9345703125
+time for one epoch:  40.224467039108276
+119
+loss:  2.015625
+time for one epoch:  40.3329598903656
+120
+loss:  1.9404296875
+time for one epoch:  41.106367111206055
+121
+loss:  1.9931640625
+time for one epoch:  40.76648736000061
+122
+loss:  1.8935546875
+time for one epoch:  39.793553590774536
+123
+loss:  1.9384765625
+time for one epoch:  40.64493417739868
+124
+loss:  2.109375
+time for one epoch:  40.776835203170776
+125
+loss:  1.7451171875
+time for one epoch:  40.780760526657104
+126
+loss:  1.8857421875
+time for one epoch:  41.619077920913696
+127
+loss:  1.8740234375
+time for one epoch:  40.805859088897705
+128
+loss:  1.830078125
+time for one epoch:  40.41312289237976
+129
+loss:  1.802734375
+time for one epoch:  40.70819711685181
+130
+loss:  1.771484375
+time for one epoch:  40.596640825271606
+131
+loss:  1.9384765625
+time for one epoch:  42.424907207489014
+132
+loss:  1.8017578125
+time for one epoch:  41.25384306907654
+133
+loss:  1.775390625
+time for one epoch:  36.07632660865784
+134
+loss:  1.7529296875
+time for one epoch:  34.839855670928955
+135
+loss:  1.8779296875
+time for one epoch:  42.14009380340576
+136
+loss:  1.8427734375
+time for one epoch:  44.35065221786499
+137
+loss:  1.7158203125
+time for one epoch:  46.26913356781006
+138
+loss:  1.7998046875
+time for one epoch:  45.95496392250061
+139
+loss:  1.7236328125
+time for one epoch:  46.43768262863159
+140
+loss:  1.8046875
+time for one epoch:  46.911168336868286
+141
+loss:  1.900390625
+time for one epoch:  45.22695803642273
+142
+loss:  1.6416015625
+time for one epoch:  43.50858187675476
+143
+loss:  1.6767578125
+time for one epoch:  40.13862371444702
+144
+loss:  1.689453125
+time for one epoch:  38.91949534416199
+145
+loss:  1.6337890625
+time for one epoch:  40.740376472473145
+146
+loss:  1.7568359375
+time for one epoch:  36.84491491317749
+147
+loss:  1.64453125
+time for one epoch:  38.359803199768066
+148
+loss:  1.599609375
+time for one epoch:  35.06400728225708
+149
+loss:  1.708984375
+time for one epoch:  37.57908916473389
+150
+loss:  1.66796875
+time for one epoch:  39.358540296554565
+151
+loss:  1.6416015625
+time for one epoch:  42.85591769218445
+152
+loss:  1.6103515625
+time for one epoch:  44.99021649360657
+153
+loss:  1.5927734375
+time for one epoch:  45.19340443611145
+154
+loss:  1.58203125
+time for one epoch:  45.08469843864441
+155
+loss:  1.6416015625
+time for one epoch:  45.17662978172302
+156
+loss:  1.556640625
+time for one epoch:  45.76680254936218
+157
+loss:  1.52734375
+time for one epoch:  43.780648708343506
+158
+loss:  1.5087890625
+time for one epoch:  43.82115173339844
+159
+loss:  1.6708984375
+time for one epoch:  42.205920934677124
+160
+loss:  1.541015625
+time for one epoch:  41.71052050590515
+161
+loss:  1.541015625
+time for one epoch:  43.511842250823975
+162
+loss:  1.689453125
+time for one epoch:  45.2079815864563
+163
+loss:  1.5439453125
+time for one epoch:  45.07641553878784
+164
+loss:  1.62109375
+time for one epoch:  40.14332842826843
+165
+loss:  1.7275390625
+time for one epoch:  41.36943006515503
+166
+loss:  1.6025390625
+time for one epoch:  44.687225580215454
+167
+loss:  1.5068359375
+time for one epoch:  45.28010821342468
+168
+loss:  1.501953125
+time for one epoch:  47.12824058532715
+169
+loss:  1.5146484375
+time for one epoch:  45.937644958496094
+170
+loss:  1.52734375
+time for one epoch:  42.731090784072876
+171
+loss:  1.5517578125
+time for one epoch:  41.40943670272827
+172
+loss:  1.5234375
+time for one epoch:  41.871100425720215
+173
+loss:  1.4892578125
+time for one epoch:  43.127586126327515
+174
+loss:  1.52734375
+time for one epoch:  44.02033758163452
+175
+loss:  1.51953125
+time for one epoch:  42.541561126708984
+176
+loss:  1.4326171875
+time for one epoch:  44.95989990234375
+177
+loss:  1.474609375
+time for one epoch:  43.67701768875122
+178
+loss:  1.4765625
+time for one epoch:  43.63605308532715
+179
+loss:  1.4599609375
+time for one epoch:  39.95832443237305
+180
+loss:  1.564453125
+time for one epoch:  38.68831753730774
+181
+loss:  1.552734375
+time for one epoch:  39.594547271728516
+182
+loss:  1.548828125
+time for one epoch:  36.51660871505737
+183
+loss:  1.4130859375
+time for one epoch:  34.639508962631226
+184
+loss:  1.4443359375
+time for one epoch:  37.388776779174805
+185
+loss:  1.4638671875
+time for one epoch:  42.36596703529358
+186
+loss:  1.5986328125
+time for one epoch:  44.178733348846436
+187
+loss:  1.580078125
+time for one epoch:  44.419374227523804
+188
+loss:  1.4345703125
+time for one epoch:  41.76618766784668
+189
+loss:  1.48046875
+time for one epoch:  41.01026797294617
+190
+loss:  1.544921875
+time for one epoch:  42.33121943473816
+191
+loss:  1.42578125
+time for one epoch:  40.16139054298401
+192
+loss:  1.49609375
+time for one epoch:  40.78156089782715
+193
+loss:  1.478515625
+time for one epoch:  41.90335440635681
+194
+loss:  1.5419921875
+time for one epoch:  41.49209475517273
+195
+loss:  1.482421875
+time for one epoch:  40.92914843559265
+196
+loss:  1.494140625
+time for one epoch:  40.85218095779419
+197
+loss:  1.40625
+time for one epoch:  43.482260942459106
+198
+loss:  1.46875
+time for one epoch:  44.537233114242554
+199
+loss:  1.5234375
+time for one epoch:  42.73766040802002
+200
+loss:  1.5595703125
+time for one epoch:  39.1504967212677
+Model saved to ./Nov28_verifying_results/correct_gamma_factor/gamma_lr_1_gamma_init_2._train_gamma_1_0.03_norm_1_wd_gamma_1e-6_wd_proj_1e-6/cifar10_tests_200.pth
+201
+loss:  1.498046875
+time for one epoch:  37.45780324935913
+202
+loss:  1.48046875
+time for one epoch:  41.01252484321594
+203
+loss:  1.4521484375
+time for one epoch:  40.22289752960205
+204
+loss:  1.50390625
+time for one epoch:  41.809507608413696
+205
+loss:  1.5517578125
+time for one epoch:  40.54455327987671
+206
+loss:  1.5087890625
+time for one epoch:  40.8850154876709
+207
+loss:  1.521484375
+time for one epoch:  40.68636655807495
+208
+loss:  1.478515625
+time for one epoch:  40.49600076675415
+209
+loss:  1.4677734375
+time for one epoch:  40.32292461395264
+210
+loss:  1.4296875
+time for one epoch:  40.50783181190491
+211
+loss:  1.4228515625
+time for one epoch:  40.17561864852905
+212
+loss:  1.4052734375
+time for one epoch:  41.503817081451416
+213
+loss:  1.380859375
+time for one epoch:  40.40811586380005
+214
+loss:  1.3857421875
+time for one epoch:  41.63193464279175
+215
+loss:  1.4951171875
+time for one epoch:  39.842050313949585
+216
+loss:  1.3671875
+time for one epoch:  41.24111461639404
+217
+loss:  1.451171875
+time for one epoch:  41.35095477104187
+218
+loss:  1.404296875
+time for one epoch:  40.41751551628113
+219
+loss:  1.5068359375
+time for one epoch:  39.949394941329956
+220
+loss:  1.4189453125
+time for one epoch:  40.603819847106934
+221
+loss:  1.4111328125
+time for one epoch:  40.7320282459259
+222
+loss:  1.3564453125
+time for one epoch:  41.08189678192139
+223
+loss:  1.3349609375
+time for one epoch:  40.41604208946228
+224
+loss:  1.4619140625
+time for one epoch:  41.02615976333618
+225
+loss:  1.4462890625
+time for one epoch:  40.68986701965332
+226
+loss:  1.4580078125
+time for one epoch:  40.8697407245636
+227
+loss:  1.3125
+time for one epoch:  40.14514088630676
+228
+loss:  1.4228515625
+time for one epoch:  40.736719846725464
+229
+loss:  1.4443359375
+time for one epoch:  41.18020176887512
+230
+loss:  1.3740234375
+time for one epoch:  40.85893654823303
+231
+loss:  1.4033203125
+time for one epoch:  38.984140396118164
+232
+loss:  1.396484375
+time for one epoch:  41.8032386302948
+233
+loss:  1.5146484375
+time for one epoch:  40.68687891960144
+234
+loss:  1.4892578125
+time for one epoch:  41.21658635139465
+235
+loss:  1.37890625
+time for one epoch:  40.01025152206421
+236
+loss:  1.4072265625
+time for one epoch:  41.621623516082764
+237
+loss:  1.3447265625
+time for one epoch:  39.113014936447144
+238
+loss:  1.3359375
+time for one epoch:  39.94137978553772
+239
+loss:  1.423828125
+time for one epoch:  40.54928278923035
+240
+loss:  1.353515625
+time for one epoch:  41.14329528808594
+241
+loss:  1.4921875
+time for one epoch:  40.448108434677124
+242
+loss:  1.4638671875
+time for one epoch:  43.54164433479309
+243
+loss:  1.37109375
+time for one epoch:  45.88258171081543
+244
+loss:  1.4921875
+time for one epoch:  46.04666519165039
+245
+loss:  1.4423828125
+time for one epoch:  45.66930437088013
+246
+loss:  1.4208984375
+time for one epoch:  43.93649387359619
+247
+loss:  1.353515625
+time for one epoch:  40.90876531600952
+248
+loss:  1.3974609375
+time for one epoch:  39.76760530471802
+249
+loss:  1.412109375
+time for one epoch:  36.10432529449463
+250
+loss:  1.3408203125
+time for one epoch:  36.94887971878052
+251
+loss:  1.328125
+time for one epoch:  34.74593806266785
+252
+loss:  1.4267578125
+time for one epoch:  36.16845440864563
+253
+loss:  1.4833984375
+time for one epoch:  42.35340595245361
+254
+loss:  1.3486328125
+time for one epoch:  44.31281113624573
+255
+loss:  1.2861328125
+time for one epoch:  43.03204679489136
+256
+loss:  1.3369140625
+time for one epoch:  44.58653116226196
+257
+loss:  1.33984375
+time for one epoch:  44.7595853805542
+258
+loss:  1.3427734375
+time for one epoch:  45.032615661621094
+259
+loss:  1.3984375
+time for one epoch:  42.59425926208496
+260
+loss:  1.3818359375
+time for one epoch:  42.033769845962524
+261
+loss:  1.4375
+time for one epoch:  38.73322057723999
+262
+loss:  1.41796875
+time for one epoch:  40.76523733139038
+263
+loss:  1.33984375
+time for one epoch:  37.812830209732056
+264
+loss:  1.4638671875
+time for one epoch:  35.90889072418213
+265
+loss:  1.3681640625
+time for one epoch:  33.14690327644348
+266
+loss:  1.3330078125
+time for one epoch:  37.23460841178894
+267
+loss:  1.3115234375
+time for one epoch:  43.17023706436157
+268
+loss:  1.4189453125
+time for one epoch:  42.506174087524414
+269
+loss:  1.41015625
+time for one epoch:  40.345059633255005
+270
+loss:  1.359375
+time for one epoch:  40.64943981170654
+271
+loss:  1.3798828125
+time for one epoch:  42.52133798599243
+272
+loss:  1.3466796875
+time for one epoch:  42.67903995513916
+273
+loss:  1.3876953125
+time for one epoch:  40.898452043533325
+274
+loss:  1.4326171875
+time for one epoch:  38.6315062046051
+275
+loss:  1.3466796875
+time for one epoch:  40.76487898826599
+276
+loss:  1.337890625
+time for one epoch:  43.3802125453949
+277
+loss:  1.283203125
+time for one epoch:  42.07679224014282
+278
+loss:  1.3466796875
+time for one epoch:  43.090949296951294
+279
+loss:  1.3232421875
+time for one epoch:  45.59326648712158
+280
+loss:  1.328125
+time for one epoch:  42.62514567375183
+281
+loss:  1.1669921875
+time for one epoch:  41.07778024673462
+282
+loss:  1.41796875
+time for one epoch:  41.304012298583984
+283
+loss:  1.3505859375
+time for one epoch:  40.79883408546448
+284
+loss:  1.3505859375
+time for one epoch:  41.49143600463867
+285
+loss:  1.3974609375
+time for one epoch:  41.04674410820007
+286
+loss:  1.4052734375
+time for one epoch:  42.39388465881348
+287
+loss:  1.349609375
+time for one epoch:  42.01628875732422
+288
+loss:  1.2490234375
+time for one epoch:  44.13194394111633
+289
+loss:  1.3271484375
+time for one epoch:  42.64838194847107
+290
+loss:  1.3046875
+time for one epoch:  42.059601068496704
+291
+loss:  1.4462890625
+time for one epoch:  39.405829429626465
+292
+loss:  1.26953125
+time for one epoch:  40.353182315826416
+293
+loss:  1.451171875
+time for one epoch:  33.83231496810913
+294
+loss:  1.40234375
+time for one epoch:  33.92609095573425
+295
+loss:  1.3076171875
+time for one epoch:  36.8996844291687
+296
+loss:  1.2734375
+time for one epoch:  38.492098331451416
+297
+loss:  1.298828125
+time for one epoch:  38.724210262298584
+298
+loss:  1.197265625
+time for one epoch:  43.36887168884277
+299
+loss:  1.27734375
+time for one epoch:  41.57595348358154
+300
+loss:  1.3720703125
+time for one epoch:  41.323853492736816
+301
+loss:  1.32421875
+time for one epoch:  41.63713979721069
+302
+loss:  1.4072265625
+time for one epoch:  43.32858633995056
+303
+loss:  1.3203125
+time for one epoch:  44.51105618476868
+304
+loss:  1.3828125
+time for one epoch:  44.91168212890625
+305
+loss:  1.29296875
+time for one epoch:  45.33027410507202
+306
+loss:  1.279296875
+time for one epoch:  46.11269998550415
+307
+loss:  1.3310546875
+time for one epoch:  46.151939153671265
+308
+loss:  1.3779296875
+time for one epoch:  46.482638359069824
+309
+loss:  1.2900390625
+time for one epoch:  45.51408553123474
+310
+loss:  1.2470703125
+time for one epoch:  45.619030237197876
+311
+loss:  1.2724609375
+time for one epoch:  47.69046759605408
+312
+loss:  1.2724609375
+time for one epoch:  44.739601612091064
+313
+loss:  1.2734375
+time for one epoch:  46.74349021911621
+314
+loss:  1.3466796875
+time for one epoch:  46.02893376350403
+315
+loss:  1.2265625
+time for one epoch:  45.57639837265015
+316
+loss:  1.3544921875
+time for one epoch:  46.50715088844299
+317
+loss:  1.248046875
+time for one epoch:  45.772443532943726
+318
+loss:  1.3076171875
+time for one epoch:  45.833924770355225
+319
+loss:  1.3447265625
+time for one epoch:  45.26749801635742
+320
+loss:  1.349609375
+time for one epoch:  45.67301964759827
+321
+loss:  1.318359375
+time for one epoch:  47.2338011264801
+322
+loss:  1.337890625
+time for one epoch:  44.89769244194031
+323
+loss:  1.3037109375
+time for one epoch:  45.93363356590271
+324
+loss:  1.2880859375
+time for one epoch:  45.96899366378784
+325
+loss:  1.3310546875
+time for one epoch:  47.10558080673218
+326
+loss:  1.310546875
+time for one epoch:  45.4793496131897
+327
+loss:  1.3544921875
+time for one epoch:  44.50099515914917
+328
+loss:  1.365234375
+time for one epoch:  44.98104524612427
+329
+loss:  1.2978515625
+time for one epoch:  45.78799366950989
+330
+loss:  1.271484375
+time for one epoch:  46.317498445510864
+331
+loss:  1.2041015625
+time for one epoch:  45.80588364601135
+332
+loss:  1.2333984375
+time for one epoch:  45.765599489212036
+333
+loss:  1.26953125
+time for one epoch:  47.60558891296387
+334
+loss:  1.287109375
+time for one epoch:  43.489046812057495
+335
+loss:  1.224609375
+time for one epoch:  45.068626165390015
+336
+loss:  1.2177734375
+time for one epoch:  44.18686246871948
+337
+loss:  1.3134765625
+time for one epoch:  46.7374427318573
+338
+loss:  1.21484375
+time for one epoch:  46.47046375274658
+339
+loss:  1.189453125
+time for one epoch:  45.1651611328125
+340
+loss:  1.38671875
+time for one epoch:  46.72013521194458
+341
+loss:  1.3583984375
+time for one epoch:  40.04794144630432
+342
+loss:  1.201171875
+time for one epoch:  38.08104610443115
+343
+loss:  1.1943359375
+time for one epoch:  40.58383917808533
+344
+loss:  1.1767578125
+time for one epoch:  40.117696046829224
+345
+loss:  1.1923828125
+time for one epoch:  42.11994433403015
+346
+loss:  1.2431640625
+time for one epoch:  40.290207862854004
+347
+loss:  1.0537109375
+time for one epoch:  39.99115586280823
+348
+loss:  1.1865234375
+time for one epoch:  39.635104179382324
+349
+loss:  1.1796875
+time for one epoch:  40.62606763839722
+350
+loss:  1.1865234375
+time for one epoch:  40.55727171897888
+351
+loss:  1.2353515625
+time for one epoch:  39.473089933395386
+352
+loss:  1.2412109375
+time for one epoch:  40.901002168655396
+353
+loss:  1.0771484375
+time for one epoch:  41.11458659172058
+354
+loss:  1.1689453125
+time for one epoch:  39.707462310791016
+355
+loss:  1.1884765625
+time for one epoch:  40.6717734336853
+356
+loss:  1.20703125
+time for one epoch:  40.26157784461975
+357
+loss:  1.0927734375
+time for one epoch:  40.84476161003113
+358
+loss:  1.259765625
+time for one epoch:  42.48282313346863
+359
+loss:  1.1474609375
+time for one epoch:  41.33707094192505
+360
+loss:  1.12109375
+time for one epoch:  41.62487173080444
+361
+loss:  1.2578125
+time for one epoch:  41.75914740562439
+362
+loss:  1.185546875
+time for one epoch:  42.29524636268616
+363
+loss:  1.232421875
+time for one epoch:  39.94181513786316
+364
+loss:  1.1787109375
+time for one epoch:  43.13495993614197
+365
+loss:  1.1015625
+time for one epoch:  42.62872552871704
+366
+loss:  1.1953125
+time for one epoch:  42.01446008682251
+367
+loss:  1.078125
+time for one epoch:  41.812846660614014
+368
+loss:  1.1748046875
+time for one epoch:  41.47351861000061
+369
+loss:  1.2021484375
+time for one epoch:  42.10952568054199
+370
+loss:  1.16015625
+time for one epoch:  42.30918622016907
+371
+loss:  1.1748046875
+time for one epoch:  41.259212255477905
+372
+loss:  1.234375
+time for one epoch:  41.70916533470154
+373
+loss:  1.173828125
+time for one epoch:  42.102574586868286
+374
+loss:  1.1337890625
+time for one epoch:  42.35458970069885
+375
+loss:  1.1455078125
+time for one epoch:  39.99849772453308
+376
+loss:  1.146484375
+time for one epoch:  41.680700063705444
+377
+loss:  1.142578125
+time for one epoch:  41.034693002700806
+378
+loss:  1.1748046875
+time for one epoch:  41.71362519264221
+379
+loss:  1.0986328125
+time for one epoch:  38.63753032684326
+380
+loss:  1.28125
+time for one epoch:  29.93682098388672
+381
+loss:  1.15625
+time for one epoch:  38.31914782524109
+382
+loss:  1.24609375
+time for one epoch:  30.381611585617065
+383
+loss:  1.15234375
+time for one epoch:  42.80636763572693
+384
+loss:  1.1650390625
+time for one epoch:  43.05828905105591
+385
+loss:  1.1328125
+time for one epoch:  35.426326513290405
+386
+loss:  1.138671875
+time for one epoch:  40.575634717941284
+387
+loss:  1.201171875
+time for one epoch:  41.028379917144775
+388
+loss:  1.025390625
+time for one epoch:  44.700801610946655
+389
+loss:  1.1591796875
+time for one epoch:  33.962188482284546
+390
+loss:  1.130859375
+time for one epoch:  47.56946015357971
+391
+loss:  1.1474609375
+time for one epoch:  47.909116983413696
+392
+loss:  1.046875
+time for one epoch:  48.239545583724976
+393
+loss:  1.1123046875
+time for one epoch:  47.710105419158936
+394
+loss:  1.1005859375
+time for one epoch:  47.6196870803833
+395
+loss:  1.1123046875
+time for one epoch:  46.12526035308838
+396
+loss:  1.0595703125
+time for one epoch:  48.56356739997864
+397
+loss:  1.1015625
+time for one epoch:  45.439316511154175
+398
+loss:  1.0859375
+time for one epoch:  48.13518309593201
+399
+loss:  1.076171875
+time for one epoch:  46.67494320869446
+400
+loss:  1.1533203125
+time for one epoch:  47.62536382675171
+Model saved to ./Nov28_verifying_results/correct_gamma_factor/gamma_lr_1_gamma_init_2._train_gamma_1_0.03_norm_1_wd_gamma_1e-6_wd_proj_1e-6/cifar10_tests_400.pth
+401
+loss:  1.1689453125
+time for one epoch:  47.21938681602478
+402
+loss:  1.05859375
+time for one epoch:  47.930142879486084
+403
+loss:  1.103515625
+time for one epoch:  45.809192180633545
+404
+loss:  1.1806640625
+time for one epoch:  46.41209387779236
+405
+loss:  1.1279296875
+time for one epoch:  47.261295795440674
+406
+loss:  1.0634765625
+time for one epoch:  46.06508779525757
+407
+loss:  1.021484375
+time for one epoch:  45.19198036193848
+408
+loss:  1.080078125
+time for one epoch:  43.03709554672241
+409
+loss:  1.0498046875
+time for one epoch:  39.78006935119629
+410
+loss:  1.14453125
+time for one epoch:  38.91792058944702
+411
+loss:  1.208984375
+time for one epoch:  36.685282707214355
+412
+loss:  1.1142578125
+time for one epoch:  38.039663791656494
+413
+loss:  1.087890625
+time for one epoch:  39.865586280822754
+414
+loss:  1.0302734375
+time for one epoch:  36.77639365196228
+415
+loss:  1.1455078125
+time for one epoch:  42.323162317276
+416
+loss:  1.025390625
+time for one epoch:  44.49817752838135
+417
+loss:  1.1337890625
+time for one epoch:  43.89049768447876
+418
+loss:  1.0927734375
+time for one epoch:  42.59140658378601
+419
+loss:  1.1806640625
+time for one epoch:  42.73621368408203
+420
+loss:  1.0771484375
+time for one epoch:  45.87183904647827
+421
+loss:  1.142578125
+time for one epoch:  44.37171673774719
+422
+loss:  1.15234375
+time for one epoch:  47.3343825340271
+423
+loss:  1.142578125
+time for one epoch:  45.41349720954895
+424
+loss:  0.98095703125
+time for one epoch:  47.18363428115845
+425
+loss:  1.0751953125
+time for one epoch:  46.58060002326965
+426
+loss:  1.0361328125
+time for one epoch:  43.388103008270264
+427
+loss:  1.009765625
+time for one epoch:  39.36953163146973
+428
+loss:  1.0712890625
+time for one epoch:  39.82721281051636
+429
+loss:  1.0244140625
+time for one epoch:  35.535000801086426
+430
+loss:  1.044921875
+time for one epoch:  35.12783122062683
+431
+loss:  1.095703125
+time for one epoch:  33.152307987213135
+432
+loss:  1.0576171875
+time for one epoch:  40.6469304561615
+433
+loss:  1.224609375
+time for one epoch:  44.81182408332825
+434
+loss:  1.0498046875
+time for one epoch:  45.18061280250549
+435
+loss:  1.076171875
+time for one epoch:  45.194281578063965
+436
+loss:  1.02734375
+time for one epoch:  43.4026575088501
+437
+loss:  1.140625
+time for one epoch:  40.03533959388733
+438
+loss:  1.080078125
+time for one epoch:  38.11746907234192
+439
+loss:  0.9306640625
+time for one epoch:  41.929646253585815
+440
+loss:  1.0302734375
+time for one epoch:  40.53835964202881
+441
+loss:  1.0859375
+time for one epoch:  38.1527624130249
+442
+loss:  1.01171875
+time for one epoch:  35.600865602493286
+443
+loss:  1.00390625
+time for one epoch:  33.744792461395264
+444
+loss:  1.08203125
+time for one epoch:  37.0492627620697
+445
+loss:  1.029296875
+time for one epoch:  37.04525399208069
+446
+loss:  1.150390625
+time for one epoch:  43.289289474487305
+447
+loss:  0.990234375
+time for one epoch:  42.76865077018738
+448
+loss:  1.0693359375
+time for one epoch:  42.51513743400574
+449
+loss:  0.92041015625
+time for one epoch:  41.19610047340393
+450
+loss:  0.95068359375
+time for one epoch:  42.55528950691223
+451
+loss:  1.0283203125
+time for one epoch:  45.27512788772583
+452
+loss:  1.0546875
+time for one epoch:  43.74241375923157
+453
+loss:  1.015625
+time for one epoch:  44.108306646347046
+454
+loss:  1.03125
+time for one epoch:  44.68790578842163
+455
+loss:  0.98828125
+time for one epoch:  45.98006725311279
+456
+loss:  0.9892578125
+time for one epoch:  44.10309028625488
+457
+loss:  1.048828125
+time for one epoch:  40.56422972679138
+458
+loss:  1.0263671875
+time for one epoch:  39.05185341835022
+459
+loss:  1.0224609375
+time for one epoch:  38.126553773880005
+460
+loss:  1.0302734375
+time for one epoch:  36.0792236328125
+461
+loss:  0.94140625
+time for one epoch:  39.76058077812195
+462
+loss:  1.060546875
+time for one epoch:  37.97935175895691
+463
+loss:  1.11328125
+time for one epoch:  35.456944704055786
+464
+loss:  1.08984375
+time for one epoch:  38.25846886634827
+465
+loss:  1.0517578125
+time for one epoch:  43.07645916938782
+466
+loss:  0.9794921875
+time for one epoch:  44.293577671051025
+467
+loss:  1.0009765625
+time for one epoch:  45.05854105949402
+468
+loss:  0.99853515625
+time for one epoch:  44.579732179641724
+469
+loss:  1.0830078125
+time for one epoch:  46.6951584815979
+470
+loss:  1.017578125
+time for one epoch:  43.169556856155396
+471
+loss:  1.021484375
+time for one epoch:  44.359456300735474
+472
+loss:  1.03125
+time for one epoch:  44.023093938827515
+473
+loss:  0.98046875
+time for one epoch:  40.11758732795715
+474
+loss:  1.05078125
+time for one epoch:  39.09330439567566
+475
+loss:  0.99951171875
+time for one epoch:  38.6093544960022
+476
+loss:  1.0087890625
+time for one epoch:  34.346248149871826
+477
+loss:  1.1494140625
+time for one epoch:  37.212737798690796
+478
+loss:  1.02734375
+time for one epoch:  35.059025287628174
+479
+loss:  1.044921875
+time for one epoch:  39.01022481918335
+480
+loss:  0.96484375
+time for one epoch:  43.66066360473633
+481
+loss:  1.03515625
+time for one epoch:  47.21693396568298
+482
+loss:  1.0322265625
+time for one epoch:  45.55618858337402
+483
+loss:  1.0966796875
+time for one epoch:  46.58369469642639
+484
+loss:  1.0302734375
+time for one epoch:  46.665900468826294
+485
+loss:  1.04296875
+time for one epoch:  45.98352813720703
+486
+loss:  1.029296875
+time for one epoch:  46.185495138168335
+487
+loss:  1.0380859375
+time for one epoch:  47.06175208091736
+488
+loss:  1.005859375
+time for one epoch:  46.19739580154419
+489
+loss:  1.109375
+time for one epoch:  47.98403000831604
+490
+loss:  1.0244140625
+time for one epoch:  44.06918406486511
+491
+loss:  1.00390625
+time for one epoch:  43.32358241081238
+492
+loss:  1.1181640625
+time for one epoch:  39.14549994468689
+493
+loss:  1.013671875
+time for one epoch:  40.398457288742065
+494
+loss:  1.0400390625
+time for one epoch:  35.985692262649536
+495
+loss:  1.119140625
+time for one epoch:  37.47026324272156
+496
+loss:  0.9521484375
+time for one epoch:  37.029465436935425
+497
+loss:  0.9638671875
+time for one epoch:  36.06881785392761
+498
+loss:  0.99609375
+time for one epoch:  38.211432218551636
+499
+loss:  1.1181640625
+time for one epoch:  43.93859624862671
+500
+loss:  1.060546875
+time for one epoch:  46.34109091758728
+501
+loss:  0.96240234375
+time for one epoch:  45.44870162010193
+502
+loss:  1.013671875
+time for one epoch:  44.871174573898315
+503
+loss:  0.9384765625
+time for one epoch:  43.36405801773071
+504
+loss:  0.93994140625
+time for one epoch:  44.53595328330994
+505
+loss:  0.99365234375
+time for one epoch:  44.973615407943726
+506
+loss:  1.017578125
+time for one epoch:  46.418850898742676
+507
+loss:  0.95166015625
+time for one epoch:  43.063555002212524
+508
+loss:  0.9697265625
+time for one epoch:  43.0125617980957
+509
+loss:  0.97265625
+time for one epoch:  39.767194986343384
+510
+loss:  0.984375
+time for one epoch:  40.092063188552856
+511
+loss:  0.90380859375
+time for one epoch:  39.8415961265564
+512
+loss:  0.89697265625
+time for one epoch:  42.12268781661987
+513
+loss:  0.9248046875
+time for one epoch:  41.33525085449219
+514
+loss:  0.931640625
+time for one epoch:  40.17340922355652
+515
+loss:  1.0205078125
+time for one epoch:  41.979987144470215
+516
+loss:  0.9345703125
+time for one epoch:  40.23369288444519
+517
+loss:  0.92041015625
+time for one epoch:  41.06900906562805
+518
+loss:  0.99951171875
+time for one epoch:  40.35246801376343
+519
+loss:  0.9306640625
+time for one epoch:  35.42000079154968
+520
+loss:  0.92578125
+time for one epoch:  39.21221613883972
+521
+loss:  0.98046875
+time for one epoch:  36.99676442146301
+522
+loss:  1.048828125
+time for one epoch:  32.959001541137695
+523
+loss:  0.9990234375
+time for one epoch:  44.09288167953491
+524
+loss:  0.9521484375
+time for one epoch:  40.966564893722534
+525
+loss:  0.97265625
+time for one epoch:  44.38011384010315
+526
+loss:  0.923828125
+time for one epoch:  45.133103370666504
+527
+loss:  1.0166015625
+time for one epoch:  43.186196088790894
+528
+loss:  1.044921875
+time for one epoch:  42.121033906936646
+529
+loss:  0.9560546875
+time for one epoch:  44.90530705451965
+530
+loss:  0.9541015625
+time for one epoch:  46.197176933288574
+531
+loss:  1.0029296875
+time for one epoch:  43.692708015441895
+532
+loss:  0.9462890625
+time for one epoch:  42.22485160827637
+533
+loss:  0.92919921875
+time for one epoch:  40.057452917099
+534
+loss:  1.025390625
+time for one epoch:  40.40003418922424
+535
+loss:  0.951171875
+time for one epoch:  39.35998344421387
+536
+loss:  0.98486328125
+time for one epoch:  39.32701301574707
+537
+loss:  0.9296875
+time for one epoch:  41.538026571273804
+538
+loss:  0.93505859375
+time for one epoch:  42.14586639404297
+539
+loss:  0.8955078125
+time for one epoch:  43.24296045303345
+540
+loss:  0.91455078125
+time for one epoch:  43.0904643535614
+541
+loss:  0.95263671875
+time for one epoch:  42.79961156845093
+542
+loss:  0.97998046875
+time for one epoch:  43.58278512954712
+543
+loss:  0.9873046875
+time for one epoch:  42.85113000869751
+544
+loss:  0.96142578125
+time for one epoch:  42.871177673339844
+545
+loss:  0.99658203125
+time for one epoch:  43.51050424575806
+546
+loss:  0.9365234375
+time for one epoch:  42.49985671043396
+547
+loss:  0.90185546875
+time for one epoch:  40.91451954841614
+548
+loss:  0.8955078125
+time for one epoch:  42.5066339969635
+549
+loss:  0.970703125
+time for one epoch:  43.189274072647095
+550
+loss:  0.9052734375
+time for one epoch:  45.39156985282898
+551
+loss:  0.91845703125
+time for one epoch:  44.6444878578186
+552
+loss:  0.919921875
+time for one epoch:  43.430255651474
+553
+loss:  0.921875
+time for one epoch:  39.673362016677856
+554
+loss:  0.9912109375
+time for one epoch:  38.88334846496582
+555
+loss:  0.9169921875
+time for one epoch:  35.065184116363525
+556
+loss:  0.9423828125
+time for one epoch:  36.137325048446655
+557
+loss:  0.9833984375
+time for one epoch:  33.884479999542236
+558
+loss:  0.9599609375
+time for one epoch:  41.88855338096619
+559
+loss:  0.90185546875
+time for one epoch:  44.39140868186951
+560
+loss:  0.92333984375
+time for one epoch:  43.449148654937744
+561
+loss:  0.99951171875
+time for one epoch:  44.10074758529663
+562
+loss:  0.873046875
+time for one epoch:  39.66595435142517
+563
+loss:  0.86279296875
+time for one epoch:  41.48064041137695
+564
+loss:  0.8994140625
+time for one epoch:  43.79318714141846
+565
+loss:  0.83642578125
+time for one epoch:  45.40832853317261
+566
+loss:  0.97705078125
+time for one epoch:  45.239864110946655
+567
+loss:  0.87109375
+time for one epoch:  44.59999442100525
+568
+loss:  0.9345703125
+time for one epoch:  45.83106756210327
+569
+loss:  0.86474609375
+time for one epoch:  44.78489947319031
+570
+loss:  0.8623046875
+time for one epoch:  44.43396210670471
+571
+loss:  0.92626953125
+time for one epoch:  45.98553657531738
+572
+loss:  0.8505859375
+time for one epoch:  45.86568903923035
+573
+loss:  0.8291015625
+time for one epoch:  43.922335386276245
+574
+loss:  0.90185546875
+time for one epoch:  46.140878200531006
+575
+loss:  0.93408203125
+time for one epoch:  46.4078209400177
+576
+loss:  0.8779296875
+time for one epoch:  44.49290990829468
+577
+loss:  0.93994140625
+time for one epoch:  44.70637536048889
+578
+loss:  0.849609375
+time for one epoch:  43.66368865966797
+579
+loss:  0.88330078125
+time for one epoch:  42.795910120010376
+580
+loss:  0.87353515625
+time for one epoch:  39.63722801208496
+581
+loss:  0.83935546875
+time for one epoch:  39.43654441833496
+582
+loss:  0.921875
+time for one epoch:  40.836058378219604
+583
+loss:  0.8603515625
+time for one epoch:  36.60668992996216
+584
+loss:  0.81591796875
+time for one epoch:  37.73487973213196
+585
+loss:  0.8984375
+time for one epoch:  40.97615098953247
+586
+loss:  0.92529296875
+time for one epoch:  35.50501823425293
+587
+loss:  0.87255859375
+time for one epoch:  35.02000689506531
+588
+loss:  0.77783203125
+time for one epoch:  42.8935661315918
+589
+loss:  0.9208984375
+time for one epoch:  42.857882261276245
+590
+loss:  0.8740234375
+time for one epoch:  41.02003836631775
+591
+loss:  0.8271484375
+time for one epoch:  41.78608417510986
+592
+loss:  0.8544921875
+time for one epoch:  42.17072772979736
+593
+loss:  0.84326171875
+time for one epoch:  43.43407607078552
+594
+loss:  0.8037109375
+time for one epoch:  39.7944118976593
+595
+loss:  0.7998046875
+time for one epoch:  41.595237493515015
+596
+loss:  0.85302734375
+time for one epoch:  41.122058629989624
+597
+loss:  0.802734375
+time for one epoch:  38.95084071159363
+598
+loss:  0.7548828125
+time for one epoch:  40.49282908439636
+599
+loss:  0.87060546875
+time for one epoch:  40.775999307632446
+600
+loss:  0.7998046875
+time for one epoch:  40.95946431159973
+Model saved to ./Nov28_verifying_results/correct_gamma_factor/gamma_lr_1_gamma_init_2._train_gamma_1_0.03_norm_1_wd_gamma_1e-6_wd_proj_1e-6/cifar10_tests_600.pth
+601
+loss:  0.7939453125
+time for one epoch:  38.572243452072144
+602
+loss:  0.8486328125
+time for one epoch:  43.66597533226013
+603
+loss:  0.892578125
+time for one epoch:  41.66528534889221
+604
+loss:  0.73486328125
+time for one epoch:  43.01906704902649
+605
+loss:  0.828125
+time for one epoch:  45.0239052772522
+606
+loss:  0.8154296875
+time for one epoch:  42.25279116630554
+607
+loss:  0.880859375
+time for one epoch:  42.15353846549988
+608
+loss:  0.80126953125
+time for one epoch:  39.06001138687134
+609
+loss:  0.75341796875
+time for one epoch:  38.499120235443115
+610
+loss:  0.83203125
+time for one epoch:  41.53402781486511
+611
+loss:  0.81494140625
+time for one epoch:  40.4763925075531
+612
+loss:  0.8720703125
+time for one epoch:  40.54634404182434
+613
+loss:  0.8642578125
+time for one epoch:  40.91125535964966
+614
+loss:  0.869140625
+time for one epoch:  40.09415888786316
+615
+loss:  0.80810546875
+time for one epoch:  41.0086133480072
+616
+loss:  0.89404296875
+time for one epoch:  40.56045413017273
+617
+loss:  0.8154296875
+time for one epoch:  41.46479105949402
+618
+loss:  0.76611328125
+time for one epoch:  40.609360218048096
+619
+loss:  0.82373046875
+time for one epoch:  40.33431148529053
+620
+loss:  0.794921875
+time for one epoch:  40.92262840270996
+621
+loss:  0.80224609375
+time for one epoch:  40.931782484054565
+622
+loss:  0.80615234375
+time for one epoch:  39.89510679244995
+623
+loss:  0.75146484375
+time for one epoch:  41.386404514312744
+624
+loss:  0.80419921875
+time for one epoch:  44.92302179336548
+625
+loss:  0.74560546875
+time for one epoch:  44.18642020225525
+626
+loss:  0.8447265625
+time for one epoch:  43.47754526138306
+627
+loss:  0.79931640625
+time for one epoch:  41.77473211288452
+628
+loss:  0.859375
+time for one epoch:  39.571141958236694
+629
+loss:  0.82470703125
+time for one epoch:  38.78979516029358
+630
+loss:  0.73583984375
+time for one epoch:  34.637399673461914
+631
+loss:  0.81982421875
+time for one epoch:  33.74052429199219
+632
+loss:  0.8330078125
+time for one epoch:  36.834094524383545
+633
+loss:  0.81396484375
+time for one epoch:  41.220404863357544
+634
+loss:  0.7734375
+time for one epoch:  40.74104642868042
+635
+loss:  0.72314453125
+time for one epoch:  39.608100175857544
+636
+loss:  0.7822265625
+time for one epoch:  44.02386426925659
+637
+loss:  0.8564453125
+time for one epoch:  42.38242554664612
+638
+loss:  0.763671875
+time for one epoch:  42.71468687057495
+639
+loss:  0.70654296875
+time for one epoch:  43.19475722312927
+640
+loss:  0.80322265625
+time for one epoch:  44.03769254684448
+641
+loss:  0.78125
+time for one epoch:  43.60297083854675
+642
+loss:  0.81884765625
+time for one epoch:  41.493083000183105
+643
+loss:  0.80908203125
+time for one epoch:  41.2888720035553
+644
+loss:  0.74609375
+time for one epoch:  41.114121437072754
+645
+loss:  0.73291015625
+time for one epoch:  71.50704050064087
+646
+loss:  0.73583984375
+time for one epoch:  40.25338315963745
+647
+loss:  0.8369140625
+time for one epoch:  40.596094369888306
+648
+loss:  0.79736328125
+time for one epoch:  40.44831919670105
+649
+loss:  0.7841796875
+time for one epoch:  39.95451259613037
+650
+loss:  0.77880859375
+time for one epoch:  39.096174478530884
+651
+loss:  0.74609375
+time for one epoch:  33.52004075050354
+652
+loss:  0.7822265625
+time for one epoch:  39.20730757713318
+653
+loss:  0.70703125
+time for one epoch:  43.70735692977905
+654
+loss:  0.78125
+time for one epoch:  42.99366092681885
+655
+loss:  0.86279296875
+time for one epoch:  43.3087637424469
+656
+loss:  0.7724609375
+time for one epoch:  44.11080622673035
+657
+loss:  0.6875
+time for one epoch:  42.23176717758179
+658
+loss:  0.70703125
+time for one epoch:  41.46375799179077
+659
+loss:  0.78076171875
+time for one epoch:  40.99416756629944
+660
+loss:  0.7333984375
+time for one epoch:  44.23189568519592
+661
+loss:  0.69140625
+time for one epoch:  39.96517729759216
+662
+loss:  0.72607421875
+time for one epoch:  39.016013383865356
+663
+loss:  0.72998046875
+time for one epoch:  28.469656705856323
+664
+loss:  0.8134765625
+time for one epoch:  37.14424705505371
+665
+loss:  0.78173828125
+time for one epoch:  41.61249136924744
+666
+loss:  0.70263671875
+time for one epoch:  39.407936573028564
+667
+loss:  0.72705078125
+time for one epoch:  39.6992609500885
+668
+loss:  0.69189453125
+time for one epoch:  40.40475368499756
+669
+loss:  0.7421875
+time for one epoch:  40.53353953361511
+670
+loss:  0.6708984375
+time for one epoch:  41.90236973762512
+671
+loss:  0.80419921875
+time for one epoch:  40.05523324012756
+672
+loss:  0.71435546875
+time for one epoch:  38.29628562927246
+673
+loss:  0.6982421875
+time for one epoch:  40.161031007766724
+674
+loss:  0.7099609375
+time for one epoch:  41.71143293380737
+675
+loss:  0.67822265625
+time for one epoch:  27.594178915023804
+676
+loss:  0.72314453125
+time for one epoch:  45.01351881027222
+677
+loss:  0.7314453125
+time for one epoch:  44.951958894729614
+678
+loss:  0.765625
+time for one epoch:  44.81219029426575
+679
+loss:  0.70458984375
+time for one epoch:  47.06506061553955
+680
+loss:  0.79296875
+time for one epoch:  46.49676823616028
+681
+loss:  0.8408203125
+time for one epoch:  42.13912868499756
+682
+loss:  0.6650390625
+time for one epoch:  42.8770649433136
+683
+loss:  0.6708984375
+time for one epoch:  44.28909420967102
+684
+loss:  0.6962890625
+time for one epoch:  43.664995193481445
+685
+loss:  0.68896484375
+time for one epoch:  43.00026297569275
+686
+loss:  0.744140625
+time for one epoch:  40.024593114852905
+687
+loss:  0.6865234375
+time for one epoch:  39.32015895843506
+688
+loss:  0.72021484375
+time for one epoch:  40.175854444503784
+689
+loss:  0.71337890625
+time for one epoch:  40.738179206848145
+690
+loss:  0.736328125
+time for one epoch:  41.02920341491699
+691
+loss:  0.7333984375
+time for one epoch:  40.45188879966736
+692
+loss:  0.73046875
+time for one epoch:  40.73246431350708
+693
+loss:  0.66064453125
+time for one epoch:  35.83717656135559
+694
+loss:  0.7177734375
+time for one epoch:  38.79154062271118
+695
+loss:  0.73974609375
+time for one epoch:  35.01314115524292
+696
+loss:  0.705078125
+time for one epoch:  36.85412836074829
+697
+loss:  0.66796875
+time for one epoch:  41.690269947052
+698
+loss:  0.67578125
+time for one epoch:  42.25942397117615
+699
+loss:  0.6640625
+time for one epoch:  41.01840305328369
+700
+loss:  0.7685546875
+time for one epoch:  40.302220821380615
+701
+loss:  0.7080078125
+time for one epoch:  41.00088024139404
+702
+loss:  0.7353515625
+time for one epoch:  40.96946310997009
+703
+loss:  0.68896484375
+time for one epoch:  41.16211700439453
+704
+loss:  0.681640625
+time for one epoch:  42.374706506729126
+705
+loss:  0.64990234375
+time for one epoch:  43.86215543746948
+706
+loss:  0.638671875
+time for one epoch:  43.926684617996216
+707
+loss:  0.6845703125
+time for one epoch:  42.79847073554993
+708
+loss:  0.65869140625
+time for one epoch:  43.31117844581604
+709
+loss:  0.67626953125
+time for one epoch:  42.849616289138794
+710
+loss:  0.67529296875
+time for one epoch:  45.13196802139282
+711
+loss:  0.791015625
+time for one epoch:  43.315011501312256
+712
+loss:  0.6572265625
+time for one epoch:  43.458433389663696
+713
+loss:  0.685546875
+time for one epoch:  42.478432178497314
+714
+loss:  0.66748046875
+time for one epoch:  43.800551414489746
+715
+loss:  0.65380859375
+time for one epoch:  42.01462388038635
+716
+loss:  0.6640625
+time for one epoch:  43.6204354763031
+717
+loss:  0.62451171875
+time for one epoch:  43.27908802032471
+718
+loss:  0.630859375
+time for one epoch:  39.52690362930298
+719
+loss:  0.65966796875
+time for one epoch:  38.527068853378296
+720
+loss:  0.66357421875
+time for one epoch:  37.04120206832886
+721
+loss:  0.73876953125
+time for one epoch:  37.750837564468384
+722
+loss:  0.6591796875
+time for one epoch:  35.027695178985596
+723
+loss:  0.67431640625
+time for one epoch:  37.084779500961304
+724
+loss:  0.61328125
+time for one epoch:  43.59053564071655
+725
+loss:  0.67822265625
+time for one epoch:  46.57656288146973
+726
+loss:  0.71484375
+time for one epoch:  45.991994857788086
+727
+loss:  0.619140625
+time for one epoch:  44.926657915115356
+728
+loss:  0.6650390625
+time for one epoch:  44.879931926727295
+729
+loss:  0.5712890625
+time for one epoch:  44.016242027282715
+730
+loss:  0.70068359375
+time for one epoch:  41.27334523200989
+731
+loss:  0.65234375
+time for one epoch:  38.44753313064575
+732
+loss:  0.6015625
+time for one epoch:  35.99887466430664
+733
+loss:  0.658203125
+time for one epoch:  37.61483311653137
+734
+loss:  0.62158203125
+time for one epoch:  39.275646686553955
+735
+loss:  0.63525390625
+time for one epoch:  36.13642978668213
+736
+loss:  0.63134765625
+time for one epoch:  38.37578797340393
+737
+loss:  0.67822265625
+time for one epoch:  44.100426197052
+738
+loss:  0.64501953125
+time for one epoch:  45.16979718208313
+739
+loss:  0.623046875
+time for one epoch:  45.169607400894165
+740
+loss:  0.623046875
+time for one epoch:  42.918781757354736
+741
+loss:  0.673828125
+time for one epoch:  42.64013695716858
+742
+loss:  0.60546875
+time for one epoch:  41.03627324104309
+743
+loss:  0.6123046875
+time for one epoch:  41.0143256187439
+744
+loss:  0.6337890625
+time for one epoch:  41.63067173957825
+745
+loss:  0.6240234375
+time for one epoch:  40.95156979560852
+746
+loss:  0.6474609375
+time for one epoch:  41.90092706680298
+747
+loss:  0.6455078125
+time for one epoch:  41.891847133636475
+748
+loss:  0.626953125
+time for one epoch:  43.433823585510254
+749
+loss:  0.61376953125
+time for one epoch:  42.74425983428955
+750
+loss:  0.634765625
+time for one epoch:  43.256110429763794
+751
+loss:  0.59521484375
+time for one epoch:  40.48676800727844
+752
+loss:  0.62841796875
+time for one epoch:  40.6556601524353
+753
+loss:  0.54345703125
+time for one epoch:  40.50200033187866
+754
+loss:  0.63720703125
+time for one epoch:  40.00364017486572
+755
+loss:  0.62646484375
+time for one epoch:  40.76232957839966
+756
+loss:  0.6162109375
+time for one epoch:  41.250117778778076
+757
+loss:  0.6318359375
+time for one epoch:  39.80913329124451
+758
+loss:  0.6123046875
+time for one epoch:  40.58605933189392
+759
+loss:  0.642578125
+time for one epoch:  41.06072425842285
+760
+loss:  0.5673828125
+time for one epoch:  40.9841206073761
+761
+loss:  0.5927734375
+time for one epoch:  40.281991958618164
+762
+loss:  0.63427734375
+time for one epoch:  40.79472517967224
+763
+loss:  0.5986328125
+time for one epoch:  41.02791976928711
+764
+loss:  0.55712890625
+time for one epoch:  40.7604022026062
+765
+loss:  0.54736328125
+time for one epoch:  43.704933643341064
+766
+loss:  0.62646484375
+time for one epoch:  39.11055850982666
+767
+loss:  0.55224609375
+time for one epoch:  38.890382051467896
+768
+loss:  0.5859375
+time for one epoch:  40.539839029312134
+769
+loss:  0.5615234375
+time for one epoch:  40.55107808113098
+770
+loss:  0.6083984375
+time for one epoch:  39.32705092430115
+771
+loss:  0.63232421875
+time for one epoch:  41.140313386917114
+772
+loss:  0.63330078125
+time for one epoch:  41.188281774520874
+773
+loss:  0.595703125
+time for one epoch:  41.26984477043152
+774
+loss:  0.5458984375
+time for one epoch:  39.700438022613525
+775
+loss:  0.61669921875
+time for one epoch:  40.20342135429382
+776
+loss:  0.583984375
+time for one epoch:  41.136308670043945
+777
+loss:  0.57373046875
+time for one epoch:  40.6106059551239
+778
+loss:  0.52099609375
+time for one epoch:  40.634360551834106
+779
+loss:  0.5283203125
+time for one epoch:  40.32192349433899
+780
+loss:  0.52978515625
+time for one epoch:  40.22416543960571
+781
+loss:  0.6064453125
+time for one epoch:  40.40587043762207
+782
+loss:  0.609375
+time for one epoch:  38.16069149971008
+783
+loss:  0.56396484375
+time for one epoch:  39.38416814804077
+784
+loss:  0.59619140625
+time for one epoch:  39.16111779212952
+785
+loss:  0.5390625
+time for one epoch:  39.84316420555115
+786
+loss:  0.56884765625
+time for one epoch:  40.48086714744568
+787
+loss:  0.53271484375
+time for one epoch:  38.47953271865845
+788
+loss:  0.55224609375
+time for one epoch:  39.70259952545166
+789
+loss:  0.521484375
+time for one epoch:  41.38462018966675
+790
+loss:  0.51025390625
+time for one epoch:  45.91598701477051
+791
+loss:  0.5634765625
+time for one epoch:  43.45288395881653
+792
+loss:  0.59423828125
+time for one epoch:  44.52529954910278
+793
+loss:  0.572265625
+time for one epoch:  42.7629714012146
+794
+loss:  0.5458984375
+time for one epoch:  44.119850635528564
+795
+loss:  0.53759765625
+time for one epoch:  43.67819619178772
+796
+loss:  0.5078125
+time for one epoch:  46.83237957954407
+797
+loss:  0.55126953125
+time for one epoch:  44.13848423957825
+798
+loss:  0.61279296875
+time for one epoch:  45.76507115364075
+799
+loss:  0.56787109375
+time for one epoch:  45.62513327598572
+800
+loss:  0.50830078125
+time for one epoch:  46.665791749954224
+Model saved to ./Nov28_verifying_results/correct_gamma_factor/gamma_lr_1_gamma_init_2._train_gamma_1_0.03_norm_1_wd_gamma_1e-6_wd_proj_1e-6/cifar10_tests_800.pth
+801
+loss:  0.56298828125
+time for one epoch:  46.57420802116394
+802
+loss:  0.52734375
+time for one epoch:  45.755685329437256
+803
+loss:  0.57080078125
+time for one epoch:  46.63178467750549
+804
+loss:  0.515625
+time for one epoch:  46.78718161582947
+805
+loss:  0.54443359375
+time for one epoch:  45.48988080024719
+806
+loss:  0.5078125
+time for one epoch:  43.52668046951294
+807
+loss:  0.5458984375
+time for one epoch:  42.32424807548523
+808
+loss:  0.5458984375
+time for one epoch:  40.48224115371704
+809
+loss:  0.5263671875
+time for one epoch:  43.264206409454346
+810
+loss:  0.521484375
+time for one epoch:  38.311867237091064
+811
+loss:  0.5791015625
+time for one epoch:  38.86420464515686
+812
+loss:  0.541015625
+time for one epoch:  39.95317482948303
+813
+loss:  0.492919921875
+time for one epoch:  35.79245328903198
+814
+loss:  0.48681640625
+time for one epoch:  40.35124969482422
+815
+loss:  0.55126953125
+time for one epoch:  41.498260736465454
+816
+loss:  0.54248046875
+time for one epoch:  40.64510488510132
+817
+loss:  0.5107421875
+time for one epoch:  40.58743405342102
+818
+loss:  0.5244140625
+time for one epoch:  40.45520806312561
+819
+loss:  0.462890625
+time for one epoch:  41.40530848503113
+820
+loss:  0.474609375
+time for one epoch:  41.48907971382141
+821
+loss:  0.4970703125
+time for one epoch:  40.335652351379395
+822
+loss:  0.48486328125
+time for one epoch:  42.124014139175415
+823
+loss:  0.473388671875
+time for one epoch:  36.79749870300293
+824
+loss:  0.54345703125
+time for one epoch:  39.88995981216431
+825
+loss:  0.50244140625
+time for one epoch:  39.70710468292236
+826
+loss:  0.50244140625
+time for one epoch:  39.20857882499695
+827
+loss:  0.52392578125
+time for one epoch:  40.61905241012573
+828
+loss:  0.501953125
+time for one epoch:  40.619564056396484
+829
+loss:  0.541015625
+time for one epoch:  40.60637927055359
+830
+loss:  0.4765625
+time for one epoch:  40.8469934463501
+831
+loss:  0.47802734375
+time for one epoch:  41.560497999191284
+832
+loss:  0.487548828125
+time for one epoch:  40.76782274246216
+833
+loss:  0.490478515625
+time for one epoch:  39.77396845817566
+834
+loss:  0.4658203125
+time for one epoch:  39.80999755859375
+835
+loss:  0.46923828125
+time for one epoch:  40.52245116233826
+836
+loss:  0.45947265625
+time for one epoch:  41.14210081100464
+837
+loss:  0.52099609375
+time for one epoch:  41.4032838344574
+838
+loss:  0.5068359375
+time for one epoch:  39.82205080986023
+839
+loss:  0.480224609375
+time for one epoch:  41.44742512702942
+840
+loss:  0.48388671875
+time for one epoch:  39.085230588912964
+841
+loss:  0.46630859375
+time for one epoch:  41.07110786437988
+842
+loss:  0.469482421875
+time for one epoch:  40.885313987731934
+843
+loss:  0.458984375
+time for one epoch:  40.83195352554321
+844
+loss:  0.4794921875
+time for one epoch:  41.037753105163574
+845
+loss:  0.48828125
+time for one epoch:  40.164210081100464
+846
+loss:  0.480712890625
+time for one epoch:  40.68330669403076
+847
+loss:  0.4365234375
+time for one epoch:  40.89640402793884
+848
+loss:  0.412109375
+time for one epoch:  40.647260904312134
+849
+loss:  0.457763671875
+time for one epoch:  40.078075885772705
+850
+loss:  0.458984375
+time for one epoch:  40.85050940513611
+851
+loss:  0.473388671875
+time for one epoch:  40.25709939002991
+852
+loss:  0.464111328125
+time for one epoch:  39.63030958175659
+853
+loss:  0.495849609375
+time for one epoch:  41.56824564933777
+854
+loss:  0.43896484375
+time for one epoch:  40.6490740776062
+855
+loss:  0.405517578125
+time for one epoch:  40.915589332580566
+856
+loss:  0.4580078125
+time for one epoch:  40.145610094070435
+857
+loss:  0.42822265625
+time for one epoch:  40.865737199783325
+858
+loss:  0.448486328125
+time for one epoch:  40.27186703681946
+859
+loss:  0.47998046875
+time for one epoch:  40.21799325942993
+860
+loss:  0.515625
+time for one epoch:  40.984102725982666
+861
+loss:  0.43212890625
+time for one epoch:  39.907132148742676
+862
+loss:  0.424560546875
+time for one epoch:  41.51436972618103
+863
+loss:  0.44482421875
+time for one epoch:  39.609116315841675
+864
+loss:  0.464599609375
+time for one epoch:  40.64152121543884
+865
+loss:  0.4267578125
+time for one epoch:  40.3417649269104
+866
+loss:  0.4677734375
+time for one epoch:  41.84256052970886
+867
+loss:  0.367431640625
+time for one epoch:  39.95730185508728
+868
+loss:  0.451171875
+time for one epoch:  40.389413356781006
+869
+loss:  0.435546875
+time for one epoch:  40.028451919555664
+870
+loss:  0.48681640625
+time for one epoch:  41.043012619018555
+871
+loss:  0.43701171875
+time for one epoch:  40.8754518032074
+872
+loss:  0.408447265625
+time for one epoch:  40.327271938323975
+873
+loss:  0.4423828125
+time for one epoch:  40.62128973007202
+874
+loss:  0.43603515625
+time for one epoch:  40.09502458572388
+875
+loss:  0.483154296875
+time for one epoch:  40.74864482879639
+876
+loss:  0.427001953125
+time for one epoch:  40.37022376060486
+877
+loss:  0.394775390625
+time for one epoch:  40.806639432907104
+878
+loss:  0.443359375
+time for one epoch:  40.24097919464111
+879
+loss:  0.41748046875
+time for one epoch:  41.262118101119995
+880
+loss:  0.41259765625
+time for one epoch:  41.06562089920044
+881
+loss:  0.45947265625
+time for one epoch:  40.68019390106201
+882
+loss:  0.405517578125
+time for one epoch:  40.98162913322449
+883
+loss:  0.45458984375
+time for one epoch:  40.031594038009644
+884
+loss:  0.481201171875
+time for one epoch:  40.5748291015625
+885
+loss:  0.408935546875
+time for one epoch:  41.481863260269165
+886
+loss:  0.3896484375
+time for one epoch:  40.01546049118042
+887
+loss:  0.422119140625
+time for one epoch:  41.1764132976532
+888
+loss:  0.410400390625
+time for one epoch:  40.88008093833923
+889
+loss:  0.429931640625
+time for one epoch:  40.084296464920044
+890
+loss:  0.3857421875
+time for one epoch:  40.67506790161133
+891
+loss:  0.40380859375
+time for one epoch:  40.761154651641846
+892
+loss:  0.39697265625
+time for one epoch:  40.54246425628662
+893
+loss:  0.41552734375
+time for one epoch:  40.71180772781372
+894
+loss:  0.391845703125
+time for one epoch:  38.895795822143555
+895
+loss:  0.39208984375
+time for one epoch:  40.08256936073303
+896
+loss:  0.39697265625
+time for one epoch:  38.084057092666626
+897
+loss:  0.389404296875
+time for one epoch:  37.562828063964844
+898
+loss:  0.42724609375
+time for one epoch:  42.644834995269775
+899
+loss:  0.4423828125
+time for one epoch:  42.92578196525574
+900
+loss:  0.38818359375
+time for one epoch:  41.79506206512451
+901
+loss:  0.35205078125
+time for one epoch:  40.90848731994629
+902
+loss:  0.386962890625
+time for one epoch:  41.048147678375244
+903
+loss:  0.380859375
+time for one epoch:  42.06084418296814
+904
+loss:  0.417724609375
+time for one epoch:  41.8387987613678
+905
+loss:  0.38525390625
+time for one epoch:  39.671168088912964
+906
+loss:  0.3720703125
+time for one epoch:  39.53614091873169
+907
+loss:  0.343994140625
+time for one epoch:  39.997087240219116
+908
+loss:  0.3984375
+time for one epoch:  41.84323239326477
+909
+loss:  0.369140625
+time for one epoch:  41.77755331993103
+910
+loss:  0.4228515625
+time for one epoch:  41.85416388511658
+911
+loss:  0.406005859375
+time for one epoch:  43.63373517990112
+912
+loss:  0.350341796875
+time for one epoch:  43.5264573097229
+913
+loss:  0.355224609375
+time for one epoch:  44.353994607925415
+914
+loss:  0.348876953125
+time for one epoch:  41.675955057144165
+915
+loss:  0.3583984375
+time for one epoch:  40.393187522888184
+916
+loss:  0.353515625
+time for one epoch:  40.99606204032898
+917
+loss:  0.3662109375
+time for one epoch:  40.044262409210205
+918
+loss:  0.3505859375
+time for one epoch:  41.62312912940979
+919
+loss:  0.41845703125
+time for one epoch:  39.78309416770935
+920
+loss:  0.392822265625
+time for one epoch:  41.6637806892395
+921
+loss:  0.413818359375
+time for one epoch:  40.37476706504822
+922
+loss:  0.38330078125
+time for one epoch:  40.47283482551575
+923
+loss:  0.385986328125
+time for one epoch:  41.032124519348145
+924
+loss:  0.420166015625
+time for one epoch:  40.47203016281128
+925
+loss:  0.36669921875
+time for one epoch:  40.224162578582764
+926
+loss:  0.41064453125
+time for one epoch:  41.75824546813965
+927
+loss:  0.35498046875
+time for one epoch:  40.72779440879822
+928
+loss:  0.34375
+time for one epoch:  41.04505133628845
+929
+loss:  0.364013671875
+time for one epoch:  40.80085468292236
+930
+loss:  0.361572265625
+time for one epoch:  40.18682241439819
+931
+loss:  0.326904296875
+time for one epoch:  41.47706484794617
+932
+loss:  0.381591796875
+time for one epoch:  40.682159662246704
+933
+loss:  0.33837890625
+time for one epoch:  40.40420436859131
+934
+loss:  0.40087890625
+time for one epoch:  41.14544200897217
+935
+loss:  0.391357421875
+time for one epoch:  40.51108455657959
+936
+loss:  0.37939453125
+time for one epoch:  40.27887964248657
+937
+loss:  0.3427734375
+time for one epoch:  40.5017352104187
+938
+loss:  0.383544921875
+time for one epoch:  41.510356426239014
+939
+loss:  0.3369140625
+time for one epoch:  40.5741753578186
+940
+loss:  0.355712890625
+time for one epoch:  40.72041654586792
+941
+loss:  0.368408203125
+time for one epoch:  40.44941163063049
+942
+loss:  0.331787109375
+time for one epoch:  41.10373139381409
+943
+loss:  0.369384765625
+time for one epoch:  40.443140268325806
+944
+loss:  0.388671875
+time for one epoch:  40.050896406173706
+945
+loss:  0.3447265625
+time for one epoch:  41.967960596084595
+946
+loss:  0.352294921875
+time for one epoch:  40.565731048583984
+947
+loss:  0.353759765625
+time for one epoch:  41.13153696060181
+948
+loss:  0.390380859375
+time for one epoch:  40.977036237716675
+949
+loss:  0.34716796875
+time for one epoch:  41.07926869392395
+950
+loss:  0.30859375
+time for one epoch:  40.59084367752075
+951
+loss:  0.358642578125
+time for one epoch:  40.17728090286255
+952
+loss:  0.353759765625
+time for one epoch:  41.37926912307739
+953
+loss:  0.355712890625
+time for one epoch:  40.717530965805054
+954
+loss:  0.392333984375
+time for one epoch:  40.28314137458801
+955
+loss:  0.366943359375
+time for one epoch:  40.79308557510376
+956
+loss:  0.34521484375
+time for one epoch:  40.18750977516174
+957
+loss:  0.369140625
+time for one epoch:  41.5742769241333
+958
+loss:  0.330322265625
+time for one epoch:  40.781840801239014
+959
+loss:  0.34521484375
+time for one epoch:  41.323737382888794
+960
+loss:  0.326904296875
+time for one epoch:  40.550079584121704
+961
+loss:  0.353271484375
+time for one epoch:  39.97284483909607
+962
+loss:  0.371826171875
+time for one epoch:  41.45616960525513
+963
+loss:  0.3671875
+time for one epoch:  40.7844979763031
+964
+loss:  0.354736328125
+time for one epoch:  40.77100491523743
+965
+loss:  0.314453125
+time for one epoch:  40.55825424194336
+966
+loss:  0.336669921875
+time for one epoch:  41.27952575683594
+967
+loss:  0.323974609375
+time for one epoch:  40.88247013092041
+968
+loss:  0.37548828125
+time for one epoch:  40.59806513786316
+969
+loss:  0.337158203125
+time for one epoch:  40.961292028427124
+970
+loss:  0.343994140625
+time for one epoch:  40.827319860458374
+971
+loss:  0.35791015625
+time for one epoch:  40.59118986129761
+972
+loss:  0.35302734375
+time for one epoch:  41.092199087142944
+973
+loss:  0.3642578125
+time for one epoch:  40.44903540611267
+974
+loss:  0.371337890625
+time for one epoch:  40.92620515823364
+975
+loss:  0.365234375
+time for one epoch:  42.14459156990051
+976
+loss:  0.344482421875
+time for one epoch:  39.33737301826477
+977
+loss:  0.3291015625
+time for one epoch:  40.29834842681885
+978
+loss:  0.30517578125
+time for one epoch:  40.55518817901611
+979
+loss:  0.35009765625
+time for one epoch:  40.761231660842896
+980
+loss:  0.380126953125
+time for one epoch:  41.18642830848694
+981
+loss:  0.298095703125
+time for one epoch:  40.08124804496765
+982
+loss:  0.36669921875
+time for one epoch:  41.60265779495239
+983
+loss:  0.327880859375
+time for one epoch:  41.00841665267944
+984
+loss:  0.3466796875
+time for one epoch:  40.658732414245605
+985
+loss:  0.31982421875
+time for one epoch:  41.32996869087219
+986
+loss:  0.365234375
+time for one epoch:  40.75466251373291
+987
+loss:  0.337646484375
+time for one epoch:  40.98957800865173
+988
+loss:  0.31298828125
+time for one epoch:  41.07091808319092
+989
+loss:  0.342041015625
+time for one epoch:  41.03603982925415
+990
+loss:  0.399658203125
+time for one epoch:  39.7942156791687
+991
+loss:  0.333251953125
+time for one epoch:  40.47631001472473
+992
+loss:  0.369384765625
+time for one epoch:  41.12354350090027
+993
+loss:  0.318603515625
+time for one epoch:  41.670077085494995
+994
+loss:  0.37255859375
+time for one epoch:  40.83411169052124
+995
+loss:  0.28857421875
+time for one epoch:  40.84670925140381
+996
+loss:  0.358154296875
+time for one epoch:  40.143123149871826
+997
+loss:  0.35009765625
+time for one epoch:  41.341219425201416
+998
+loss:  0.336181640625
+time for one epoch:  40.70512557029724
+999
+loss:  0.33642578125
+time for one epoch:  40.952468156814575
+1000
+loss:  0.403076171875
+time for one epoch:  41.38364887237549
+Model saved to ./Nov28_verifying_results/correct_gamma_factor/gamma_lr_1_gamma_init_2._train_gamma_1_0.03_norm_1_wd_gamma_1e-6_wd_proj_1e-6/cifar10_tests_1000.pth
+Model saved to ./Nov28_verifying_results/correct_gamma_factor/gamma_lr_1_gamma_init_2._train_gamma_1_0.03_norm_1_wd_gamma_1e-6_wd_proj_1e-6/cifar10_tests_1130054110.pth
+Namespace(additive_loss_parameter=0.0, augmentation_strength=0.5, backbone='resnet18', batchsize=2048, batchsize_eval=256, cat_neg_pos=1, ckpt_dir='./Nov28_verifying_results/correct_gamma_factor/gamma_lr_1_gamma_init_2._train_gamma_1_0.03_norm_1_wd_gamma_1e-6_wd_proj_1e-6/', dataset_length=70000, dec_loss=0.0, disable_lr_scheduling=False, divide_by_factor=-1.0, dropout=0, epochs=1001, eps_loss=0.0, eval_from='./Nov28_verifying_results/correct_gamma_factor/gamma_lr_1_gamma_init_2._train_gamma_1_0.03_norm_1_wd_gamma_1e-6_wd_proj_1e-6/cifar10_tests_1130054110.pth', eval_num_epochs=100, fewer_neg_samples=False, final_lr=0, gamma=2.0, gamma_lr_factor=1.0, lr=0.03, lr_eval=30, momentum=0.9, name='cifar10_tests', no_linear_eval=False, non_linear_eval_readout=-1, normalize=1, num_conditionals=5, optimizer='SGD', p_transform=0.5, projector_dim=512, readout_transform=None, resume='a', root_conditionals='', root_marginals='', save_spectrum_file='logs/embeddings', train_gamma=1.0, train_readout_with_projector=False, train_w_supcon_loss=False, transform=<class 'str'>, use_NT_XentLoss_loss=False, use_adam=False, use_bn_in_mlp=-1, use_bn_in_projector=False, use_extendedsphere_loss=False, use_linear_encoder=-1, use_nns_as_positives=-1, use_quadr_act=-1, use_ssl_simclr_loss=False, use_tri_CL=False, warmup_lr=0, wd_gamma=1e-06, weight_decay=0.0005, weight_decay_proj=1e-06)
+Files already downloaded and verified
+Files already downloaded and verified
+use regular projector
+hidden_dim_factor 1
+<All keys matched successfully>
+Linear(in_features=512, out_features=10, bias=True)
+self.gamma_lr_factor 1.0
+print_once 0 0.0
+print_once 0 0.015313935681470138
+print_once 0 0.030627871362940276
+print_once 0 0.045941807044410414
+print_once 0 0.06125574272588055
+print_once 0 0.07656967840735068
+print_once 0 0.09188361408882083
+print_once 0 0.10719754977029097
+print_once 0 0.1225114854517611
+print_once 0 0.13782542113323124
+loss:  tensor(0.7257, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  0 Train acc:  0.74832
+loss:  tensor(0.3858, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  1 Train acc:  0.81512
+loss:  tensor(0.6148, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  2 Train acc:  0.81908
+loss:  tensor(0.6580, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  3 Train acc:  0.81958
+loss:  tensor(0.3805, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  4 Train acc:  0.82116
+loss:  tensor(0.3905, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  5 Train acc:  0.81528
+loss:  tensor(0.3463, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  6 Train acc:  0.81538
+loss:  tensor(0.7689, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  7 Train acc:  0.8103
+loss:  tensor(0.8321, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  8 Train acc:  0.805
+loss:  tensor(0.7835, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  9 Train acc:  0.80406
+loss:  tensor(0.7748, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  10 Train acc:  0.81112
+loss:  tensor(0.7319, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  11 Train acc:  0.80538
+loss:  tensor(0.5196, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  12 Train acc:  0.80568
+loss:  tensor(0.4890, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  13 Train acc:  0.81122
+loss:  tensor(0.5878, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  14 Train acc:  0.80506
+loss:  tensor(0.6327, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  15 Train acc:  0.80838
+loss:  tensor(0.3564, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  16 Train acc:  0.80938
+loss:  tensor(1.4262, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  17 Train acc:  0.80898
+loss:  tensor(0.8577, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  18 Train acc:  0.80804
+loss:  tensor(0.7343, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  19 Train acc:  0.80568
+loss:  tensor(0.3462, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  20 Train acc:  0.80812
+loss:  tensor(0.5484, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  21 Train acc:  0.80674
+loss:  tensor(0.4997, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  22 Train acc:  0.8104
+loss:  tensor(0.6486, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  23 Train acc:  0.81148
+loss:  tensor(0.5281, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  24 Train acc:  0.80852
+loss:  tensor(0.6976, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  25 Train acc:  0.81002
+loss:  tensor(0.9515, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  26 Train acc:  0.81218
+loss:  tensor(0.7024, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  27 Train acc:  0.8093
+loss:  tensor(0.6784, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  28 Train acc:  0.80954
+loss:  tensor(0.4676, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  29 Train acc:  0.8117
+loss:  tensor(0.6352, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  30 Train acc:  0.81002
+loss:  tensor(0.6333, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  31 Train acc:  0.80998
+loss:  tensor(0.6249, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  32 Train acc:  0.8171
+loss:  tensor(0.4901, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  33 Train acc:  0.8059
+loss:  tensor(0.7647, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  34 Train acc:  0.81506
+loss:  tensor(0.5562, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  35 Train acc:  0.81002
+loss:  tensor(0.4599, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  36 Train acc:  0.80928
+loss:  tensor(0.6565, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  37 Train acc:  0.81182
+loss:  tensor(0.5634, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  38 Train acc:  0.81614
+loss:  tensor(0.9791, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  39 Train acc:  0.81378
+loss:  tensor(0.5829, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  40 Train acc:  0.81438
+loss:  tensor(0.4093, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  41 Train acc:  0.81776
+loss:  tensor(0.5430, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  42 Train acc:  0.81762
+loss:  tensor(0.5147, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  43 Train acc:  0.81864
+loss:  tensor(0.5751, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  44 Train acc:  0.81822
+loss:  tensor(0.7044, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  45 Train acc:  0.81934
+loss:  tensor(0.5164, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  46 Train acc:  0.81726
+loss:  tensor(0.5033, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  47 Train acc:  0.82024
+loss:  tensor(0.5724, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  48 Train acc:  0.8212
+loss:  tensor(0.7542, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  49 Train acc:  0.82282
+loss:  tensor(0.7535, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  50 Train acc:  0.81846
+loss:  tensor(0.6450, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  51 Train acc:  0.82038
+loss:  tensor(0.6622, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  52 Train acc:  0.82264
+loss:  tensor(0.5955, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  53 Train acc:  0.82056
+loss:  tensor(0.4730, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  54 Train acc:  0.82204
+loss:  tensor(0.6042, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  55 Train acc:  0.82334
+loss:  tensor(0.4524, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  56 Train acc:  0.82234
+loss:  tensor(0.5438, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  57 Train acc:  0.82934
+loss:  tensor(0.5289, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  58 Train acc:  0.8303
+loss:  tensor(0.3812, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  59 Train acc:  0.82642
+loss:  tensor(0.4602, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  60 Train acc:  0.82752
+loss:  tensor(0.4328, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  61 Train acc:  0.824
+loss:  tensor(0.6609, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  62 Train acc:  0.82916
+loss:  tensor(0.6040, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  63 Train acc:  0.83242
+loss:  tensor(0.6053, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  64 Train acc:  0.82884
+loss:  tensor(0.5166, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  65 Train acc:  0.83252
+loss:  tensor(0.4843, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  66 Train acc:  0.83326
+loss:  tensor(0.2757, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  67 Train acc:  0.83192
+loss:  tensor(0.4802, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  68 Train acc:  0.83074
+loss:  tensor(0.3600, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  69 Train acc:  0.83126
+loss:  tensor(0.6516, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  70 Train acc:  0.83506
+loss:  tensor(0.5085, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  71 Train acc:  0.8348
+loss:  tensor(0.4171, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  72 Train acc:  0.8372
+loss:  tensor(0.4604, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  73 Train acc:  0.83496
+loss:  tensor(0.3976, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  74 Train acc:  0.83838
+loss:  tensor(0.5449, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  75 Train acc:  0.83832
+loss:  tensor(0.2948, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  76 Train acc:  0.83802
+loss:  tensor(0.3953, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  77 Train acc:  0.83856
+loss:  tensor(0.4711, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  78 Train acc:  0.83918
+loss:  tensor(0.6760, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  79 Train acc:  0.83872
+loss:  tensor(0.4053, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  80 Train acc:  0.84046
+loss:  tensor(0.4664, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  81 Train acc:  0.84004
+loss:  tensor(0.5909, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  82 Train acc:  0.84054
+loss:  tensor(0.4516, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  83 Train acc:  0.84198
+loss:  tensor(0.4313, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  84 Train acc:  0.8414
+loss:  tensor(0.7470, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  85 Train acc:  0.84082
+loss:  tensor(0.4485, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  86 Train acc:  0.84272
+loss:  tensor(0.2880, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  87 Train acc:  0.84286
+loss:  tensor(0.4418, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  88 Train acc:  0.8391
+loss:  tensor(0.4439, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  89 Train acc:  0.84196
+loss:  tensor(0.4804, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  90 Train acc:  0.84502
+loss:  tensor(0.4349, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  91 Train acc:  0.84586
+loss:  tensor(0.5574, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  92 Train acc:  0.84326
+loss:  tensor(0.5374, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  93 Train acc:  0.84382
+loss:  tensor(0.4100, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  94 Train acc:  0.84544
+loss:  tensor(0.3908, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  95 Train acc:  0.84358
+loss:  tensor(0.3802, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  96 Train acc:  0.8435
+loss:  tensor(0.4810, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  97 Train acc:  0.84392
+loss:  tensor(0.4005, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  98 Train acc:  0.84612
+loss:  tensor(0.4481, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  99 Train acc:  0.84554
+Accuracy final:  0.8841 , use projector:  False
+Namespace(additive_loss_parameter=0.0, augmentation_strength=0.5, backbone='resnet18', batchsize=2048, batchsize_eval=256, cat_neg_pos=1, ckpt_dir='./Nov28_verifying_results/correct_gamma_factor/gamma_lr_1_gamma_init_2._train_gamma_1_0.03_norm_1_wd_gamma_1e-6_wd_proj_1e-6/', dataset_length=70000, dec_loss=0.0, device='cuda', disable_lr_scheduling=False, divide_by_factor=-1.0, dropout=0, epochs=1001, eps_loss=0.0, eval_from='./Nov28_verifying_results/correct_gamma_factor/gamma_lr_1_gamma_init_2._train_gamma_1_0.03_norm_1_wd_gamma_1e-6_wd_proj_1e-6/cifar10_tests_1130054110.pth', eval_num_epochs=100, fewer_neg_samples=False, final_lr=0, gamma=2.0, gamma_lr_factor=1.0, lr=0.03, lr_eval=30, momentum=0.9, name='cifar10_tests', no_linear_eval=False, non_linear_eval_readout=-1, normalize=1, num_conditionals=5, optimizer='SGD', p_transform=0.5, projector_dim=512, readout_transform=None, resume='a', root_conditionals='', root_marginals='', save_spectrum_file='logs/embeddings', train_gamma=1.0, train_readout_with_projector=True, train_w_supcon_loss=False, transform=<class 'str'>, use_NT_XentLoss_loss=False, use_adam=False, use_bn_in_mlp=-1, use_bn_in_projector=False, use_extendedsphere_loss=False, use_linear_encoder=-1, use_nns_as_positives=-1, use_quadr_act=-1, use_ssl_simclr_loss=False, use_tri_CL=False, warmup_lr=0, wd_gamma=1e-06, weight_decay=0.0005, weight_decay_proj=1e-06)
+Files already downloaded and verified
+Files already downloaded and verified
+use regular projector
+hidden_dim_factor 1
+<All keys matched successfully>
+Linear(in_features=512, out_features=10, bias=True)
+self.gamma_lr_factor 1.0
+print_once 0 0.0
+print_once 0 0.015313935681470138
+print_once 0 0.030627871362940276
+print_once 0 0.045941807044410414
+print_once 0 0.06125574272588055
+print_once 0 0.07656967840735068
+print_once 0 0.09188361408882083
+print_once 0 0.10719754977029097
+print_once 0 0.1225114854517611
+print_once 0 0.13782542113323124
+loss:  tensor(1.2970, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  0 Train acc:  0.60668
+loss:  tensor(2.5730, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  1 Train acc:  0.59148
+loss:  tensor(3.5078, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  2 Train acc:  0.60484
+loss:  tensor(4.3585, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  3 Train acc:  0.61322
+loss:  tensor(5.8598, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  4 Train acc:  0.62406
+loss:  tensor(6.4983, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  5 Train acc:  0.62924
+loss:  tensor(10.7658, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  6 Train acc:  0.63404
+loss:  tensor(10.6654, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  7 Train acc:  0.64212
+loss:  tensor(11.9553, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  8 Train acc:  0.6478
+loss:  tensor(11.2294, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  9 Train acc:  0.65458
+loss:  tensor(10.2875, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  10 Train acc:  0.6579
+loss:  tensor(9.6972, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  11 Train acc:  0.67142
+loss:  tensor(7.6614, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  12 Train acc:  0.67948
+loss:  tensor(11.2400, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  13 Train acc:  0.68678
+loss:  tensor(7.5950, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  14 Train acc:  0.69258
+loss:  tensor(7.8337, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  15 Train acc:  0.69124
+loss:  tensor(7.4987, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  16 Train acc:  0.7037
+loss:  tensor(4.8655, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  17 Train acc:  0.69766
+loss:  tensor(10.2069, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  18 Train acc:  0.70552
+loss:  tensor(8.9054, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  19 Train acc:  0.7102
+loss:  tensor(6.1797, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  20 Train acc:  0.71336
+loss:  tensor(7.7334, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  21 Train acc:  0.7087
+loss:  tensor(6.2934, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  22 Train acc:  0.72132
+loss:  tensor(6.5134, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  23 Train acc:  0.7176
+loss:  tensor(5.0537, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  24 Train acc:  0.71826
+loss:  tensor(9.5702, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  25 Train acc:  0.72042
+loss:  tensor(7.1206, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  26 Train acc:  0.72116
+loss:  tensor(9.9036, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  27 Train acc:  0.72312
+loss:  tensor(6.4725, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  28 Train acc:  0.72558
+loss:  tensor(11.4426, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  29 Train acc:  0.7256
+loss:  tensor(9.9833, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  30 Train acc:  0.72388
+loss:  tensor(7.4407, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  31 Train acc:  0.73318
+loss:  tensor(8.5050, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  32 Train acc:  0.7295
+loss:  tensor(7.7055, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  33 Train acc:  0.73112
+loss:  tensor(11.8669, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  34 Train acc:  0.73464
+loss:  tensor(8.9009, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  35 Train acc:  0.73622
+loss:  tensor(8.0879, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  36 Train acc:  0.74268
+loss:  tensor(5.8553, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  37 Train acc:  0.7384
+loss:  tensor(4.5163, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  38 Train acc:  0.73908
+loss:  tensor(4.7259, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  39 Train acc:  0.73886
+loss:  tensor(9.9153, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  40 Train acc:  0.74248
+loss:  tensor(7.2379, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  41 Train acc:  0.74372
+loss:  tensor(4.5968, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  42 Train acc:  0.74756
+loss:  tensor(6.2612, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  43 Train acc:  0.74698
+loss:  tensor(5.9115, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  44 Train acc:  0.74858
+loss:  tensor(3.7688, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  45 Train acc:  0.74974
+loss:  tensor(4.2933, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  46 Train acc:  0.74728
+loss:  tensor(5.1166, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  47 Train acc:  0.7527
+loss:  tensor(5.0658, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  48 Train acc:  0.75184
+loss:  tensor(5.7885, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  49 Train acc:  0.75384
+loss:  tensor(5.1537, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  50 Train acc:  0.75906
+loss:  tensor(7.2955, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  51 Train acc:  0.75902
+loss:  tensor(5.0893, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  52 Train acc:  0.759
+loss:  tensor(6.7616, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  53 Train acc:  0.76272
+loss:  tensor(6.3151, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  54 Train acc:  0.76132
+loss:  tensor(4.0870, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  55 Train acc:  0.76076
+loss:  tensor(4.4859, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  56 Train acc:  0.76316
+loss:  tensor(5.0372, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  57 Train acc:  0.766
+loss:  tensor(4.1711, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  58 Train acc:  0.76662
+loss:  tensor(2.9095, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  59 Train acc:  0.7661
+loss:  tensor(3.2823, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  60 Train acc:  0.77216
+loss:  tensor(2.3449, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  61 Train acc:  0.77166
+loss:  tensor(3.1564, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  62 Train acc:  0.7683
+loss:  tensor(4.0819, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  63 Train acc:  0.77234
+loss:  tensor(2.2101, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  64 Train acc:  0.77404
+loss:  tensor(3.5177, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  65 Train acc:  0.77458
+loss:  tensor(3.8564, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  66 Train acc:  0.77774
+loss:  tensor(2.4180, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  67 Train acc:  0.77724
+loss:  tensor(3.4233, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  68 Train acc:  0.77912
+loss:  tensor(2.6552, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  69 Train acc:  0.78232
+loss:  tensor(1.7351, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  70 Train acc:  0.78514
+loss:  tensor(3.1778, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  71 Train acc:  0.78366
+loss:  tensor(5.5484, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  72 Train acc:  0.78384
+loss:  tensor(1.4264, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  73 Train acc:  0.7839
+loss:  tensor(2.8153, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  74 Train acc:  0.78978
+loss:  tensor(1.7244, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  75 Train acc:  0.79084
+loss:  tensor(2.1735, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  76 Train acc:  0.78852
+loss:  tensor(2.3561, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  77 Train acc:  0.79348
+loss:  tensor(5.6895, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  78 Train acc:  0.79322
+loss:  tensor(0.7394, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  79 Train acc:  0.79124
+loss:  tensor(2.7941, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  80 Train acc:  0.79496
+loss:  tensor(3.2520, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  81 Train acc:  0.79578
+loss:  tensor(3.1091, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  82 Train acc:  0.79568
+loss:  tensor(4.0639, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  83 Train acc:  0.799
+loss:  tensor(1.5800, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  84 Train acc:  0.79896
+loss:  tensor(3.0487, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  85 Train acc:  0.80092
+loss:  tensor(3.2030, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  86 Train acc:  0.80176
+loss:  tensor(2.8696, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  87 Train acc:  0.8021
+loss:  tensor(2.7359, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  88 Train acc:  0.8022
+loss:  tensor(1.9944, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  89 Train acc:  0.80256
+loss:  tensor(1.8175, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  90 Train acc:  0.80462
+loss:  tensor(1.1135, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  91 Train acc:  0.80316
+loss:  tensor(1.2983, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  92 Train acc:  0.8041
+loss:  tensor(1.5160, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  93 Train acc:  0.8042
+loss:  tensor(1.3909, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  94 Train acc:  0.80446
+loss:  tensor(2.4824, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  95 Train acc:  0.80752
+loss:  tensor(2.4643, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  96 Train acc:  0.805
+loss:  tensor(1.6569, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  97 Train acc:  0.80578
+loss:  tensor(1.3784, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  98 Train acc:  0.80208
+loss:  tensor(1.4171, device='cuda:0', grad_fn=<NllLossBackward0>)
+epoch:  99 Train acc:  0.80648
+Accuracy final:  0.8536 , use projector:  True
